@@ -1,4 +1,4 @@
-# 📋 产品 Draft 汇总 — 2026-12-02
+# 📋 产品 Draft 汇总 — 2026-12-04
 
 > 共 4 个产品的 P0/P1 内容草稿
 > 状态：**待审核** · 审核后可推送至 iWiki 或腾讯文档
@@ -92,7 +92,7 @@
 ---
 
 
-# Lighthouse — 今日内容 (2 条)
+# Lighthouse — 今日内容 (1 条)
 
 ## 1. P0 今天发 · firecrawl/firecrawl
 
@@ -104,19 +104,6 @@
 > 🚀 "firecrawl/firecrawl" caught our eye! Deploy it in minutes on Tencent Cloud Lighthouse — Docker pre-installed, global nodes, from $3.5/mo. Try it: https://www.tencentcloud.com/products/lighthouse #CloudComputing #DevOps
 
 *参考: [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)*
-
----
-
-## 2. P1 本周发 · 资产太分散每次都要翻好几个 App，自己写了个本地资产管理工具，想请教下大家做这个有意义吗？
-
-**写什么**: 以「己写了个本地资产管理工具」话题中的开发者痛点为引子
-
-**发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
-
-**参考文案**:
-> 🚀 "资产太分散每次都要翻好几个 App，自己写了个本地资产管理工具，想请教下大家做这" caught our eye! Deploy it in minutes on Tencent Cloud Lighthouse — Docker pre-installed, global nodes, from $3.5/mo. Try it: https://www.tencentcloud.com/products/lighthouse #CloudComputing #DevOps
-
-*参考: [资产太分散每次都要翻好几个 App，自己写了个本地资产管理工具，想请教下大家做这个有意义吗？](https://www.v2ex.com/t/1261435)*
 
 ---
 
