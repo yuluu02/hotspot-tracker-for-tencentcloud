@@ -1,6 +1,6 @@
 # 🤝 KOC 建联候选库
 
-> 2026-12-04 · 共发现 8 位 KOC 候选人
+> 2026-12-05 · 共发现 6 位 KOC 候选人
 
 **用途**：以下是从今日热点中自动提取的潜在合作对象，
 包括 GitHub 开源开发者、Twitter/Reddit 活跃讨论者。
@@ -10,56 +10,48 @@
 
 ## ⭐ 高价值 KOC（评分 ≥ 6）
 
-### 1. Firecrawl (GitHub)
+### 1. Matt Pocock (GitHub)
 
-- 🔗 主页：https://github.com/firecrawl
-- 📊 评分：9.0 · 类型：开源组织
-- 👥 Followers：4122
-- 📝 Bio：Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to th
-- 📬 联系方式：📧 hello@firecrawl.dev | 🐦 @firecrawl | 🔗 https://x.com/firecrawl | 💼 https://www.linkedin.com/company/firecrawl
-- 💡 合作切入角度：高影响力开发者(4122 followers)，适合深度合作 | bio 显示云/DevOps 背景，可推荐腾讯云产品试用 | 有 Twitter(@firecrawl)，可直接 DM 建联
-- 🔗 关联项目：[firecrawl/firecrawl - Firecrawl is the knowledge i](https://github.com/firecrawl/firecrawl)
+- 🔗 主页：https://github.com/mattpocock
+- 📊 评分：8.5 · 类型：开源开发者
+- 👥 Followers：58475
+- 📝 Bio：TypeScript wizard. Building Total TypeScript - a comprehensive, production-grade TypeScript course.
+- 📬 联系方式：🐦 @mattpocockuk | 🔗 https://twitter.com/mattpocockuk | 🔗 https://aihero.dev
+- 💡 合作切入角度：高影响力开发者(58475 followers)，适合深度合作 | 有 Twitter(@mattpocockuk)，可直接 DM 建联 | 关联项目：mattpocock/skills - Skills for Real Engi
+- 🔗 关联项目：[mattpocock/skills - Skills for Real Engineers. Str](https://github.com/mattpocock/skills)
 
-### 2. nginx (GitHub)
+### 2. Infisical (GitHub)
 
-- 🔗 主页：https://github.com/nginx
+- 🔗 主页：https://github.com/Infisical
+- 📊 评分：8.0 · 类型：开源组织
+- 👥 Followers：627
+- 📝 Bio：Infisical is the open-source secrets management platform: Sync secrets across your team/infrastructu
+- 📬 联系方式：📧 team@infisical.com | 🐦 @Infisical | 🔗 https://twitter.com/Infisical
+- 💡 合作切入角度：活跃开发者(627 followers)，适合技术内容共创 | bio 显示云/DevOps 背景，可推荐腾讯云产品试用 | 有 Twitter(@Infisical)，可直接 DM 建联
+- 🔗 关联项目：[Infisical/infisical - Infisical is the open-source](https://github.com/Infisical/infisical)
+
+### 3. Thesys (GitHub)
+
+- 🔗 主页：https://github.com/thesysdev
 - 📊 评分：7.5 · 类型：开源组织
-- 👥 Followers：2277
-- 📝 Bio：Home of NGINX and related open source projects
-- 📬 联系方式：🐦 @nginxorg | 🔗 https://community.nginx.org | 🔗 https://www.f5.com/products/nginx | 🔗 https://www.twitter.com/nginxorg
-- 💡 合作切入角度：高影响力开发者(2277 followers)，适合深度合作 | 有 Twitter(@nginxorg)，可直接 DM 建联 | 关联项目：nginx/nginx - The official NGINX Open So
-- 🔗 关联项目：[nginx/nginx - The official NGINX Open Source repos](https://github.com/nginx/nginx)
+- 👥 Followers：365
+- 📝 Bio：The Generative UI Company
+- 📬 联系方式：📧 support@thesys.dev | 🐦 @thesysdev | 🔗 https://x.com/thesysdev | 💼 https://www.linkedin.com/company/thesysdev
+- 💡 合作切入角度：活跃开发者(365 followers)，适合技术内容共创 | 有 Twitter(@thesysdev)，可直接 DM 建联 | 关联项目：thesysdev/openui - The Open Standard for
+- 🔗 关联项目：[thesysdev/openui - The Open Standard for Generativ](https://github.com/thesysdev/openui)
 
-### 3. ✨Data Intelligence Lab@HKU✨ (GitHub)
+### 4. Andrew Ng (GitHub)
 
-- 🔗 主页：https://github.com/HKUDS
-- 📊 评分：7.0 · 类型：开源组织
-- 👥 Followers：14551
-- 💡 合作切入角度：高影响力开发者(14551 followers)，适合深度合作 | 关联项目：HKUDS/CLI-Anything - "CLI-Anything: Maki
-- 🔗 关联项目：[HKUDS/CLI-Anything - "CLI-Anything: Making ALL Sof](https://github.com/HKUDS/CLI-Anything)
-
-### 4. Jesse Vincent (GitHub)
-
-- 🔗 主页：https://github.com/obra
+- 🔗 主页：https://github.com/andrewyng
 - 📊 评分：6.5 · 类型：开源开发者
-- 👥 Followers：9986
-- 📬 联系方式：🦣 https://metasocial.com/@jesse | 🔗 https://bsky.app/profile/s.ly | 🔗 https://www.threads.com/@obrajesse | 🔗 https://blog.fsck.com | 🔗 http://fsck.com
-- 💡 合作切入角度：高影响力开发者(9986 followers)，适合深度合作 | 关联项目：obra/superpowers - An agentic skills fra
-- 🔗 关联项目：[obra/superpowers - An agentic skills framework & s](https://github.com/obra/superpowers)
-
-### 5. Cursor (GitHub)
-
-- 🔗 主页：https://github.com/cursor
-- 📊 评分：6.5 · 类型：开源组织
-- 👥 Followers：8361
-- 📬 联系方式：📧 hi@cursor.com
-- 💡 合作切入角度：高影响力开发者(8361 followers)，适合深度合作 | 关联项目：cursor/plugins - Cursor plugin specifica
-- 🔗 关联项目：[cursor/plugins - Cursor plugin specification and o](https://github.com/cursor/plugins)
+- 👥 Followers：11010
+- 📬 联系方式：🔗 http://andrewng.org
+- 💡 合作切入角度：高影响力开发者(11010 followers)，适合深度合作 | 关联项目：andrewyng/openworker
+- 🔗 关联项目：[andrewyng/openworker](https://github.com/andrewyng/openworker)
 
 ---
 
 ## 🐙 GitHub 开源开发者
 
-- **OpenVINO™ Toolkit** (1956 followers) — [openvinotoolkit](https://github.com/openvinotoolkit) · 暂无公开联系方式
-- **Sachin Sharma** (948 followers) — [elementalsouls](https://github.com/elementalsouls) · 💼 https://www.linkedin.com/in/sachinsharma8080 | 🔗 https://e
-- **jingyaogong** (2612 followers) — [jingyaogong](https://github.com/jingyaogong) · 暂无公开联系方式
+- **Ravindu Deshan** (530 followers) — [ravindu644](https://github.com/ravindu644) · 💼 https://www.linkedin.com/in/ravindu644 | 📺 https://www.you
+- **Bitter Security** (251 followers) — [BitterSecurity](https://github.com/BitterSecurity) · 暂无公开联系方式
