@@ -1,29 +1,39 @@
-# 📋 产品 Draft 汇总 — 2026-12-15
+# 📋 产品 Draft 汇总 — 2026-12-16
 
-> 共 3 个产品的 P0/P1 内容草稿
+> 共 2 个产品的 P0/P1 内容草稿
 > 状态：**待审核** · 审核后可推送至 iWiki 或腾讯文档
 
 ---
 
-# CVM — 今日内容 (1 条)
+# CodeBuddy — 今日内容 (6 条)
 
-## 1. P0 今天发 · NousResearch/hermes-agent
+## 1. P0 今天发 · Pwned Rewind: Your Data Breach History in Review
 
-**写什么**: 以 hermes-agent 的算力需求为切入
+**写什么**: 以 Pwned Rewind: Your Data Breach History i 引发的开发者效率讨论为切入点
 
 **发到哪**: X（快评竞品动态） + LinkedIn（发深度对比分析文章）
 
 **参考文案**:
-> 🔥 "NousResearch/hermes-agent" — **hermes-agent** 涉及模型训练/GPU 计算 — CVM 提供 NVIDIA A100/H100 GPU. Check out Tencent Cloud CVM for a production-ready solution. #TencentCloud #CloudComputing
+> 🤖 "Pwned Rewind: Your Data Breach History i" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)*
+*参考: [Pwned Rewind: Your Data Breach History in Review](https://www.troyhunt.com/introducing-pwned-rewind-your-data-breach-history-in-review/)*
 
 ---
 
+## 2. P1 本周发 · danieldaeschle/rusty-teams
 
-# CodeBuddy — 今日内容 (3 条)
+**写什么**: 以 rusty-teams 引发的开发者效率讨论为切入点
 
-## 1. P0 今天发 · heygen-com/hyperframes
+**发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
+
+**参考文案**:
+> 🤖 "danieldaeschle/rusty-teams" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+
+*参考: [danieldaeschle/rusty-teams](https://github.com/danieldaeschle/rusty-teams)*
+
+---
+
+## 3. P0 今天发 · heygen-com/hyperframes
 
 **写什么**: 以 hyperframes 引发的开发者效率讨论为切入点
 
@@ -36,29 +46,42 @@
 
 ---
 
-## 2. P0 今天发 · obra/superpowers
+## 4. P1 本周发 · shanraisshan/claude-code-best-practice
 
-**写什么**: 以 superpowers 引发的开发者效率讨论为切入点
+**写什么**: 以 claude-code-best-practice 引发的开发者效率讨论为切入点
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🤖 "obra/superpowers" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+> 🤖 "shanraisshan/claude-code-best-practice" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [obra/superpowers](https://github.com/obra/superpowers)*
+*参考: [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)*
 
 ---
 
-## 3. P1 本周发 · mksglu/context-mode
+## 5. P1 本周发 · mattpocock/skills
 
-**写什么**: 以 context-mode 引发的开发者效率讨论为切入点
+**写什么**: 以 skills 引发的开发者效率讨论为切入点
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🤖 "mksglu/context-mode" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+> 🤖 "mattpocock/skills" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [mksglu/context-mode](https://github.com/mksglu/context-mode)*
+*参考: [mattpocock/skills](https://github.com/mattpocock/skills)*
+
+---
+
+## 6. P0 今天发 · Zaneris/passenger
+
+**写什么**: 以 passenger 引发的开发者效率讨论为切入点
+
+**发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
+
+**参考文案**:
+> 🤖 "Zaneris/passenger" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+
+*参考: [Zaneris/passenger](https://github.com/Zaneris/passenger)*
 
 ---
 
