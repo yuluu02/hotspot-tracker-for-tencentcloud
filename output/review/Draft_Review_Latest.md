@@ -1,22 +1,22 @@
-# 📋 产品 Draft 汇总 — 2026-12-19
+# 📋 产品 Draft 汇总 — 2026-12-20
 
-> 共 2 个产品的 P0/P1 内容草稿
+> 共 3 个产品的 P0/P1 内容草稿
 > 状态：**待审核** · 审核后可推送至 iWiki 或腾讯文档
 
 ---
 
-# CodeBuddy — 今日内容 (4 条)
+# CodeBuddy — 今日内容 (5 条)
 
-## 1. P1 本周发 · mattpocock/skills
+## 1. P1 本周发 · Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no 
 
-**写什么**: 以 skills 引发的开发者效率讨论为切入点
+**写什么**: 以 Show HN: ESP-DECT, a DECT base station o 引发的开发者效率讨论为切入点
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🤖 "mattpocock/skills" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+> 🤖 "Show HN: ESP-DECT, a DECT base station o" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [mattpocock/skills](https://github.com/mattpocock/skills)*
+*参考: [Show HN: ESP-DECT, a DECT base station on a $5 ESP](https://github.com/gianklug/esp-dect)*
 
 ---
 
@@ -33,71 +33,74 @@
 
 ---
 
-## 3. P1 本周发 · shanraisshan/claude-code-best-practice
+## 3. P1 本周发 · sickn33/agentic-awesome-skills
 
-**写什么**: 以 claude-code-best-practice 引发的开发者效率讨论为切入点
+**写什么**: 以 agentic-awesome-skills 引发的开发者效率讨论为切入点
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🤖 "shanraisshan/claude-code-best-practice" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+> 🤖 "sickn33/agentic-awesome-skills" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice)*
+*参考: [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills)*
 
 ---
 
-## 4. P0 今天发 · obra/superpowers
+## 4. P1 本周发 · mattpocock/skills
 
-**写什么**: 以 superpowers 引发的开发者效率讨论为切入点
+**写什么**: 以 skills 引发的开发者效率讨论为切入点
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🤖 "obra/superpowers" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+> 🤖 "mattpocock/skills" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
 
-*参考: [obra/superpowers](https://github.com/obra/superpowers)*
+*参考: [mattpocock/skills](https://github.com/mattpocock/skills)*
+
+---
+
+## 5. P1 本周发 · 自建低倍率 AI 中转站 Loomex + 自研桌面 Coding Agent（客户端享 88 折，每日签到/臻享礼遇抽
+
+**写什么**: 借「AI 中转站」的讨论热度写一篇 AI 编程工具选型指南
+
+**发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
+
+**参考文案**:
+> 🤖 "自建低倍率 AI 中转站 Loomex + 自研桌面 Coding Agent（" shows the power of AI coding! We built CodeBuddy with similar vision — AI-powered IDE covering requirements→design→code→test. Try the Agent mode: https://www.tencentcloud.com/products/codebuddy #AICoding #DevTools
+
+*参考: [自建低倍率 AI 中转站 Loomex + 自研桌面 Coding Agent（客户端享 88 折，](https://www.v2ex.com/t/1265915)*
 
 ---
 
 
-# Hunyuan — 今日内容 (3 条)
+# GPU CVM — 今日内容 (1 条)
 
-## 1. P1 本周发 · Expanding our safeguards on AI research
+## 1. P1 本周发 · NVIDIA/physicsnemo
 
-**写什么**: 围绕 Expanding our safeguards on AI research 的核心功能（Expanding our safeguards on AI 
+**写什么**: 围绕 physicsnemo 的核心功能（NVIDIA/physicsnemo: PhysicsNeMo is an open-source framework
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🧠 "Expanding our safeguards on AI research" — great to see AI innovation! Tencent Hunyuan offers enterprise-grade LLM + multimodal capabilities. Explore: https://www.tencentcloud.com/products/hunyuan #AI #LLM
+> 🔥 "NVIDIA/physicsnemo" — **physicsnemo** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容. Check out Tencent Cloud GPU CVM for a production-ready solution. #TencentCloud #CloudComputing
 
-*参考: [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research)*
+*参考: [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo)*
 
 ---
 
-## 2. P1 本周发 · Muse Glimmer 1.5
 
-**写什么**: 围绕 Muse Glimmer 1.5 的核心功能（Muse Glimmer 1. 5 | Meta Muse Glimmer 1. 5 Muse Glimme
+# Hunyuan — 今日内容 (1 条)
 
-**发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
+## 1. P0 今天发 · 大家跑本地模型吗？
 
-**参考文案**:
-> 🧠 "Muse Glimmer 1.5" — great to see AI innovation! Tencent Hunyuan offers enterprise-grade LLM + multimodal capabilities. Explore: https://www.tencentcloud.com/products/hunyuan #AI #LLM
-
-*参考: [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer)*
-
----
-
-## 3. P0 今天发 · google-gemini/gemini-skills
-
-**写什么**: 围绕 gemini-skills 的核心功能（google-gemini/gemini-skills: Skills for the Gemini API, S
+**写什么**: 以「大家跑本地模型」话题为引子
 
 **发到哪**: Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）
 
 **参考文案**:
-> 🧠 "google-gemini/gemini-skills" — great to see AI innovation! Tencent Hunyuan offers enterprise-grade LLM + multimodal capabilities. Explore: https://www.tencentcloud.com/products/hunyuan #AI #LLM
+> 🧠 "大家跑本地模型吗？" — great to see AI innovation! Tencent Hunyuan offers enterprise-grade LLM + multimodal capabilities. Explore: https://www.tencentcloud.com/products/hunyuan #AI #LLM
 
-*参考: [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills)*
+*参考: [大家跑本地模型吗？](https://www.v2ex.com/t/1265956)*
 
 ---
 

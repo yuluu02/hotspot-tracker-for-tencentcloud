@@ -1,6 +1,6 @@
 # 🤝 KOC 建联候选库
 
-> 2026-12-19 · 共发现 8 位 KOC 候选人
+> 2026-12-20 · 共发现 8 位 KOC 候选人
 
 **用途**：以下是从今日热点中自动提取的潜在合作对象，
 包括 GitHub 开源开发者、Twitter/Reddit 活跃讨论者。
@@ -10,80 +10,85 @@
 
 ## ⭐ 高价值 KOC（评分 ≥ 6）
 
-### 1. Leon Lin (GitHub)
+### 1. Google (GitHub)
+
+- 🔗 主页：https://github.com/google
+- 📊 评分：10.0 · 类型：开源组织
+- 👥 Followers：84389
+- 📝 Bio：Google ❤️ Open Source
+- 📬 联系方式：📧 opensource@google.com | 🐦 @GoogleOSS | 🔗 https://twitter.com/GoogleOSS
+- 💡 合作切入角度：高影响力开发者(84389 followers)，适合深度合作 | 有 Twitter(@GoogleOSS)，可直接 DM 建联 | 关联项目：google/GNM - An open ecosystem of parame
+- 🔗 关联项目：[google/GNM - An open ecosystem of parametric human](https://github.com/google/GNM)
+
+### 2. Leon Lin (GitHub)
 
 - 🔗 主页：https://github.com/Leonxlnx
 - 📊 评分：9.0 · 类型：开源开发者
-- 👥 Followers：4007
+- 👥 Followers：4041
 - 📬 联系方式：📧 hello@tasteskill.dev | 🐦 @lexnlin | 🔗 https://x.com/lexnlin
-- 💡 合作切入角度：高影响力开发者(4007 followers)，适合深度合作 | 有 Twitter(@lexnlin)，可直接 DM 建联 | 关联项目：Leonxlnx/cinetic - Cinematic launch film
+- 💡 合作切入角度：高影响力开发者(4041 followers)，适合深度合作 | 有 Twitter(@lexnlin)，可直接 DM 建联 | 关联项目：Leonxlnx/cinetic - Cinematic launch film
 - 🔗 关联项目：[Leonxlnx/cinetic - Cinematic launch films and moti](https://github.com/Leonxlnx/cinetic)
 
-### 2. comma.ai (GitHub)
+### 3. comma.ai (GitHub)
 
 - 🔗 主页：https://github.com/commaai
 - 📊 评分：9.0 · 类型：开源组织
-- 👥 Followers：4792
+- 👥 Followers：4800
 - 📝 Bio：Building the Android of self-driving cars
 - 📬 联系方式：📧 work@comma.ai | 🐦 @comma_ai | 🔗 https://x.com/comma_ai
-- 💡 合作切入角度：高影响力开发者(4792 followers)，适合深度合作 | 有 Twitter(@comma_ai)，可直接 DM 建联 | 关联项目：commaai/openpilot - openpilot is an oper
+- 💡 合作切入角度：高影响力开发者(4800 followers)，适合深度合作 | 有 Twitter(@comma_ai)，可直接 DM 建联 | 关联项目：commaai/openpilot - openpilot is an oper
 - 🔗 关联项目：[commaai/openpilot - openpilot is an operating syst](https://github.com/commaai/openpilot)
 
-### 3. Matt Pocock (GitHub)
+### 4. Matt Pocock (GitHub)
 
 - 🔗 主页：https://github.com/mattpocock
 - 📊 评分：8.5 · 类型：开源开发者
-- 👥 Followers：60742
+- 👥 Followers：60891
 - 📝 Bio：TypeScript wizard. Building Total TypeScript - a comprehensive, production-grade TypeScript course.
 - 📬 联系方式：🐦 @mattpocockuk | 🔗 https://twitter.com/mattpocockuk | 🔗 https://aihero.dev
-- 💡 合作切入角度：高影响力开发者(60742 followers)，适合深度合作 | 有 Twitter(@mattpocockuk)，可直接 DM 建联 | 关联项目：mattpocock/skills - Skills for Real Engi
+- 💡 合作切入角度：高影响力开发者(60891 followers)，适合深度合作 | 有 Twitter(@mattpocockuk)，可直接 DM 建联 | 关联项目：mattpocock/skills - Skills for Real Engi
 - 🔗 关联项目：[mattpocock/skills - Skills for Real Engineers. Str](https://github.com/mattpocock/skills)
 
-### 4. google-gemini (GitHub)
+### 5. Fastrepl (GitHub)
 
-- 🔗 主页：https://github.com/google-gemini
-- 📊 评分：8.5 · 类型：开源组织
-- 👥 Followers：17617
-- 📝 Bio：Get started building with the Gemini API
-- 📬 联系方式：🐦 @googleaidevs | 🔗 https://x.com/googleaidevs | 🔗 https://www.linkedin.com/showcase/googleaidevs
-- 💡 合作切入角度：高影响力开发者(17617 followers)，适合深度合作 | 有 Twitter(@googleaidevs)，可直接 DM 建联 | 关联项目：google-gemini/gemini-skills - Skills for
-- 🔗 关联项目：[google-gemini/gemini-skills - Skills for the Gemin](https://github.com/google-gemini/gemini-skills)
+- 🔗 主页：https://github.com/fastrepl
+- 📊 评分：7.5 · 类型：开源组织
+- 👥 Followers：139
+- 📝 Bio：Fastrepl is a small software studio between Seoul and San Francisco, designing interfaces where huma
+- 📬 联系方式：📧 team@fastrepl.com | 🐦 @fastreplinc | 🔗 https://x.com/fastreplinc | 💼 https://www.linkedin.com/company/fastrepl
+- 💡 合作切入角度：活跃开发者(139 followers)，适合技术内容共创 | 有 Twitter(@fastreplinc)，可直接 DM 建联 | 关联项目：fastrepl/anarlog - Open-source, local-fi
+- 🔗 关联项目：[fastrepl/anarlog - Open-source, local-first AI not](https://github.com/fastrepl/anarlog)
 
-### 5. Jesse Vincent (GitHub)
+### 6. NVIDIA Corporation (GitHub)
 
-- 🔗 主页：https://github.com/obra
-- 📊 评分：7.5 · 类型：开源开发者
-- 👥 Followers：10222
-- 📬 联系方式：🦣 https://metasocial.com/@jesse | 🔗 https://bsky.app/profile/s.ly | 🔗 https://www.threads.com/@obrajesse | 🔗 https://blog.fsck.com | 🔗 http://fsck.com
-- 💡 合作切入角度：高影响力开发者(10222 followers)，适合深度合作 | 关联项目：obra/superpowers - An agentic skills fra
-- 🔗 关联项目：[obra/superpowers - An agentic skills framework & s](https://github.com/obra/superpowers)
-
-### 6. OpenAI (GitHub)
-
-- 🔗 主页：https://github.com/openai
+- 🔗 主页：https://github.com/NVIDIA
 - 📊 评分：7.0 · 类型：开源组织
-- 👥 Followers：149451
-- 💡 合作切入角度：高影响力开发者(149451 followers)，适合深度合作 | 关联项目：openai/plugins - OpenAI Plugins
-- 🔗 关联项目：[openai/plugins - OpenAI Plugins](https://github.com/openai/plugins)
+- 👥 Followers：34977
+- 💡 合作切入角度：高影响力开发者(34977 followers)，适合深度合作 | 关联项目：NVIDIA/physicsnemo - PhysicsNeMo is an o
+- 🔗 关联项目：[NVIDIA/physicsnemo - PhysicsNeMo is an open-source](https://github.com/NVIDIA/physicsnemo)
 
-### 7. Shayan Rais (GitHub)
+### 7. Nick (GitHub)
 
-- 🔗 主页：https://github.com/shanraisshan
-- 📊 评分：7.0 · 类型：开源开发者
-- 👥 Followers：1537
-- 📝 Bio：Software Architect @ Disrupt.com
-- 📬 联系方式：🐦 @shanraisshan | 🔗 https://twitter.com/shanraisshan | 💼 https://linkedin.com/in/shanraisshan/
-- 💡 合作切入角度：高影响力开发者(1537 followers)，适合深度合作 | 有 Twitter(@shanraisshan)，可直接 DM 建联 | 关联项目：shanraisshan/claude-code-best-practice -
-- 🔗 关联项目：[shanraisshan/claude-code-best-practice - from vibe](https://github.com/shanraisshan/claude-code-best-practice)
+- 🔗 主页：https://github.com/sickn33
+- 📊 评分：6.0 · 类型：开源开发者
+- 👥 Followers：907
+- 📝 Bio：chaos is order yet undeciphered
 
-### 8. php.net (GitHub)
 
-- 🔗 主页：https://github.com/php
-- 📊 评分：6.5 · 类型：开源组织
-- 👥 Followers：4481
-- 📝 Bio：PHP is a popular general-purpose scripting language that is especially suited to web development
-- 📬 联系方式：🦣 https://fosstodon.org/@php | 🔗 https://bsky.app/profile/official-php.bsky.social
-- 💡 合作切入角度：高影响力开发者(4481 followers)，适合深度合作 | 关联项目：php/php-src - The PHP Interpreter
-- 🔗 关联项目：[php/php-src - The PHP Interpreter](https://github.com/php/php-src)
+
+
+- 📬 联系方式：🐦 @sickn33 | 🔗 https://x.com/sickn33 | 🔗 https://x.com/AASkills_ | 🔗 https://buymeacoffee.com/sickn33 | 🔗 https://aaskills.tech
+- 💡 合作切入角度：活跃开发者(907 followers)，适合技术内容共创 | 有 Twitter(@sickn33)，可直接 DM 建联 | 关联项目：sickn33/agentic-awesome-skills - 3,823+ 
+- 🔗 关联项目：[sickn33/agentic-awesome-skills - 3,823+ reusable A](https://github.com/sickn33/agentic-awesome-skills)
+
+### 8. Hive A.I.  (GitHub)
+
+- 🔗 主页：https://github.com/HiveForensics-AI
+- 📊 评分：6.0 · 类型：开源组织
+- 👥 Followers：11
+- 📝 Bio：We build AI workforces for business On-prem • Open-source Local LLMs • Agents • Automation
+- 📬 联系方式：📧 contact@hiveforensics.com | 🐦 @hiveforensics | 🔗 https://twitter.com/hiveforensics | 🔗 https://www.instagram.com/hiveforensics/ | 💼 https://www.linkedin.com/company/hiveforensics
+- 💡 合作切入角度：AI/ML 背景，可推荐 GPU CVM / Hunyuan 试用 | 有 Twitter(@hiveforensics)，可直接 DM 建联 | 关联项目：HiveForensics-AI/knolo-core - The open f
+- 🔗 关联项目：[HiveForensics-AI/knolo-core - The open framework A](https://github.com/HiveForensics-AI/knolo-core)
 
 ---
