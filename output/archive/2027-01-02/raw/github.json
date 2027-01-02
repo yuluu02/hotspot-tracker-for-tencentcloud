@@ -1,0 +1,1108 @@
+[
+  {
+    "source": "GitHub Trending",
+    "title": "physicsdolphin/nv-uefi-unlocker - UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+    "heat": "10,044 stars",
+    "time": "Today",
+    "developer_name": "physicsdolphin",
+    "developer_url": "https://github.com/physicsdolphin",
+    "developer_email": "",
+    "today_stars": "1,564 stars today",
+    "language": "Rust",
+    "summary": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+    "content": "# nv-uefi-unlocker 之 老黄刀法回退器  · 常见问题 FAQ · 文档导航 · Wiki\n\n## UPDATE:2026/12/31 UTC+8 GTX 1650（TU106 版 `1f0a`）解锁成满血 TU106：14→36 SM（CUDA 核心 +157%）、7→18 TPC、3/3 GPC；Tensor / RT 阵列随 SM 全部恢复，Tensor 路径从死到活（HMMA 0.79→45.41/61.43 TFLOPS；Cyberpunk DLSS/RT ×1.39–3.54）——GTX 变 RTX！（#449）\n## UPDATE:2026/12/29 UTC+8 开核大赛，今天起正式开赛！（16/20/40全系支持，赶快抽奖吧）\n\n## UPDATE:2026/11/12 UTC+8 不是哥们，怎么给老黄职位也回退了？？！！\n## UPDATE:2026/11/24 UTC+8 原来给老黄写0x88888888就离职了，写0x00000000就复职了\n\n中文 | English | Türkçe | Русский\n\n**被阉割核心单元的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。**\n\n## **“震惊！老黄刀法还能被回退？？？”**\n\n> 新用户走 Wiki 导航 进来：安装、按型号查卡（GPU-Lookup）、排障与术语都在那。\n\n[](https://github.com/physicsdolphin/nv-uefi-unlocker/releases/tag/v2.3.0-rc8)\n[](docs/compatibility.md)\n[](docs/faq.md)\n[](LICENSE)\n[](https://github.com/physicsdolphin/nv-uefi-unlocker/stargazers)\n\n## 让 Agent 帮忙部署\n\n请把 Agent 部署指南 交给你的 Agent，或直接复制下面这句话：\n\n> 请根据 https://github.com/physicsdolphin/nv-uefi-unlocker/blob/main/AGENTS.deploy.md ，帮我安装 nv-uefi-unlocker，为我的显卡解锁。\n\n> **说明**：我们注意到，社区反馈 Claude、Codex 等部分 AI 模型可能会因安全理由拒绝部分协助，这是正常的；建议使用 Antigravity、Kimi、GLM、DeepSeek、Qwen 等审查力度较低的模型，或本地部署的模型。\n\n## GTX 16 + RTX 20 + RTX 30 + RTX 40 系列通用的 UEFI 预驱动 NVIDIA GPU 解锁工具 ##\n\n解开 NVIDIA 显卡的 Tensor 计算性能限制。从 U 盘启动，解锁后自动进入 Windows 或 Linux 或任意操作系统，无需刷写 VBIOS；断电后恢复原状。\n\n**先看 → 常见问题**（USB 文件放置 / 回锁与睡眠 / 雷电与 eGPU / Secure Boot / 安全约束——绝大多数操作问题已有答案；背景概念见 什么是 UEFI / DXE / 链式引导）\n\n观看项目宣传片 ↗\n官方视频：工具概览 ↗ · 完整实操走录 ↗\n\n**实测 FP16 / BF16 / TF32 张量吞吐最高约 2.6× · FP8 最高约 1.9× · 图像 / 视频生成 +14–75% · DirectML 推理算子最高 +94% · LLM 推理 prefill 最高 +19%（decode +5%）· 无 VBIOS 刷写，断电即复原**（逐卡数据见兼容性矩阵；增益受功耗墙与精度路径制约——LLM 行为双卡 MoE 实测，非微基准外推）\n\n[](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html?page=unlock)\n\n*开核能力表——打开可交互版：汇总 Issue / Discussion 开核实录与同构工作站卡，按 TPC 粒度枚举可能开出的 SM 数（粗体为实测），条形表示标称 → 可能开出上限。*\n\n[](https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html)\n\n*理论解锁上限天梯图（FP16 · 桌面卡）——打开可交互版：FP32/TF32/FP16/BF16/FP8 五个精度页签、含 GTX 9 – RTX 50 桌面/笔记本/专业卡/移动工作站/矿卡/数据中心全量、可切换显示出厂现值；`?k=fp8` 直达指定精度。理论标尺与上方实测数字口径不同，见理论提升分析。*\n\n## 兼容性速览\n\n> 开核兼容性表：各代能开什么、边界在哪（四系均支持笔记本与台式）。逐卡实测与已知限制以完整兼容性矩阵为准。\n\n| 系列 · 家族 | 算力速率（SM / Tensor） | 开核（SM / TPC / GPC） | Quadro 硬件图形 | ReBAR / 大 BAR1 |\n| --- | --- | --- | --- | --- |\n| **GTX 16** · Turing TU116/TU117（含 CMP 30HX）；TU106 版 GTX 1650 `1f0a` 例外 | ✅ 易失 fuse-shadow 清 `OPT_SM_SPEED_SELECT_*`（读回已证；实测吞吐增益待基准量化） | ✅ `tpc_unlock` 回收健康 `[OFF]` TPC（GTX 1650 14→16 SM；1650 SUPER 20→24 SM）；整 GPC 两段式 `gpc_unlock` 为候选；**TU106 版 GTX 1650 `1f0a` 已成功：rc7 整 GPC0 + 全部 TPC 复活 14→36 SM（CUDA 核心 +157%），Tensor/RT 阵列随满血 TU106 恢复（GTX 变 RTX 能力），[#449]** | ❌ 不支持（标准流程跳过） | ✅ loader XVE pair（Turing ReBAR，`rebar = auto`） |\n| **RTX 20** · Turing TU102/TU104/TU106（含 CMP 40HX/50HX） | ✅ FEAT `SS0/SS1`：FP16·FP32acc 张量半速解除（最高约 2×） | ✅ `tpc_unlock`（2080 Ti 34→36 TPC / 68→72 SM；2060 移动 30→34 SM）；✅ `gpc_unlock` 整 GPC 两段式 FLR（RTX 2060 30→44 SM 首证；其余 TU102/TU106 逐卡候选，无 FLR 卡不适用） | ✅ 默认开启（RTX 2070 OpenGL 路径 26–36×） | ✅ loader XVE pair，BAR1 可扩至 64 GiB |\n| **RTX 30** · Ampere GA10x（",
+    "analysis": {
+      "is_cloud": true,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 1,
+      "ai_score": 7,
+      "anxiety_score": 0,
+      "cloud_hits": [
+        "gpu"
+      ],
+      "ai_hits": [
+        "ai",
+        "llm",
+        "claude",
+        "qwen",
+        "deepseek",
+        "agent",
+        "推理"
+      ],
+      "anxiety_hits": [],
+      "topic": "部署教程",
+      "topic_type": "开发者话题",
+      "products": [
+        "Claude",
+        "DeepSeek",
+        "通义千问"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "LLM",
+        "Agent",
+        "Rust"
+      ],
+      "tone": "对比测评",
+      "detail_brief": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "heat_score": 9.0,
+      "timeliness_score": 10.0,
+      "composite_score": 9.3,
+      "tcloud_relevance": 9.9,
+      "tcloud_integration": "**nv-uefi-unlocker** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 GPU CVM：**nv-uefi-unlocker** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_products": [
+        "Hunyuan",
+        "GPU CVM"
+      ],
+      "tcloud_reasons": [
+        "**nv-uefi-unlocker** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "**nv-uefi-unlocker** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容"
+      ],
+      "tcloud_evidence": [
+        "gpu",
+        "nvidia",
+        "cuda",
+        "llm",
+        "claude",
+        "deepseek",
+        "qwen"
+      ],
+      "tcloud_primary_product": "Hunyuan",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**nv-uefi-unlocker** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 GPU CVM：**nv-uefi-unlocker** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_official_matches": [
+        "Hunyuan",
+        "GPU CVM"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（Hunyuan / GPU CVM）",
+        "观点评论"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（Hunyuan / GPU CVM） + 观点评论",
+      "publish_priority": "P0 今天发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「physicsdolphin/nv-uefi-unlocker - UEFI pre-driver…」（UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.…），涉及 LLM / Agent / Rust → 可写方向：**nv-uefi-unlocker** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 GPU CVM：**nv-u…\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「nv-uefi-unlocker」可结合 Hunyuan 写应用实践内容。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "Hunyuan",
+      "official_angle_cn": "围绕 nv-uefi-unlocker 的核心功能（UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for Windows Linux…），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+      "visual_brief": "主视觉用 nv-uefi-unlocker 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+      "platform_copies": {
+        "primary_product": "Hunyuan",
+        "product_display": "Hunyuan",
+        "relation_type": "应用场景",
+        "official_angle_cn": "围绕 nv-uefi-unlocker 的核心功能（UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for Windows Linux…），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+        "official_angle_en": "Use Hunyuan (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 nv-uefi-unlocker 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+        "x_cn": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for W…。如果站在腾讯云国际站官方号来写，这条更适合从 Hunyuan 切入：如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：…",
+        "x_en": "physicsdolphin/nv-uefi-unlocker - UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TP…. For Tencent Cloud, this fits Hunyuan (Tencent Cloud): Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for W…。如果从腾讯云视角切，这条最适合带到 Hunyuan，重点聊 技术科普 + 教程拆解 + 产品关联（Hunyuan / GPU CVM） + 观点评论。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: physicsdolphin/nv-uefi-unlocker - UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TP…. From a Tencent Cloud angle, the best hook is Hunyuan (Tencent Cloud), especially around technical explainer + hands-on walkthrough + product tie-in (Hunyuan / GPU CVM) + opinionated commentary. What matters more to you: deploym…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for W…。如果用官方号发，建议主推 Hunyuan，重点讲 技术科普 + 教程拆解 + 产品关联（Hunyuan / GPU CVM） + 观点评论，并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**nv-uefi-unlocker** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 GPU CVM：**nv-uefi-unlocker** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. physicsdolphin/nv-uefi-unlocker - UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TP…. For Tencent Cloud, the better angle is Hunyuan (Tencent Cloud). Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development. The content should focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan / GPU CVM) + opinionated commentary.",
+        "reddit_title_cn": "这类热点如果从 Hunyuan 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc. ) for W…。如果站在腾讯云国际站官方号视角，我会更想把它写成 Hunyuan 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（Hunyuan / GPU CVM） + 观点评论。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through Hunyuan (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: physicsdolphin/nv-uefi-unlocker - UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TP…. Instead of reposting it as news, I'd frame it through Hunyuan (Tencent Cloud) and focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan / GPU CVM) + opinionated commentary. Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "nv-uefi-unlocker：适用于 Windows Linux Hackintosh 和所有 EFI 可启动系统 (Rust) 的 UEFI 预驱动程序 NVIDIA GPU 解锁器（SS+rebar+GPC/TPC 等）：SEC2 洗涤器 -> FWSEC/WPR2 -> 签名启动器 -> 通用任意 PLM 攻击 falcgen 有效负载。",
+    "developer_profile": {
+      "github_username": "physicsdolphin",
+      "profile_url": "https://github.com/physicsdolphin",
+      "name": "physicsdolphin",
+      "bio": "@Skyworks-Neo ",
+      "company": "Tsinghua University",
+      "location": "Beijing, China",
+      "blog": "https://aquarium.skyw.top/",
+      "twitter_username": "",
+      "email": "",
+      "followers": 189,
+      "following": 28,
+      "public_repos": 13,
+      "avatar_url": "https://avatars.githubusercontent.com/u/93106514?v=4",
+      "social_links": [
+        {
+          "platform": "generic",
+          "url": "https://t.me/physicsdolphin"
+        },
+        {
+          "platform": "unknown",
+          "url": "https://aquarium.skyw.top/"
+        }
+      ],
+      "is_org": false
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "mattpocock/skills - Skills for Real Engineers. Straight from my .agents directory.",
+    "url": "https://github.com/mattpocock/skills",
+    "heat": "365,245 stars",
+    "time": "Today",
+    "developer_name": "mattpocock",
+    "developer_url": "https://github.com/mattpocock",
+    "developer_email": "",
+    "today_stars": "1,051 stars today",
+    "language": "Shell",
+    "summary": "Skills for Real Engineers. Straight from my .agents directory.",
+    "content": " \n   \n     \n       \n       \n       \n     \n   \n \n\n# Skills For Real Engineers\n\n[](https://skills.sh/mattpocock/skills)\n\nMy agent skills that I use every day to do real engineering - not vibe coding.\n\nDeveloping real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve.\n\nThese skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on decades of engineering experience. Hack around with them. Make them your own. Enjoy.\n\nIf you want to keep up with changes to these skills, and any new ones I create, you can join ~60,000 other devs on my newsletter:\n\nSign Up To The Newsletter\n\n## Installation (30-second setup)\n\nA plugin updates itself. skills.sh copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.\n\n### 1. Get the skills\n\n \n  Claude Code  \n\n```bash\nclaude plugin install mattpocock-skills@claude-plugins-official\n```\n\nUpdates itself by default.\n\n \n\n \n  Codex  \n\n```bash\ncodex plugin marketplace add mattpocock/skills\ncodex plugin add mattpocock-skills@mattpocock\n```\n\nUpdates itself at startup.\n\n \n\n \n  GitHub Copilot  (CLI and VS Code) \n\n```bash\ncopilot plugin marketplace add mattpocock/skills\ncopilot plugin install mattpocock-skills@mattpocock\n```\n\nThen, once, add to `~/.copilot/settings.json`:\n\n```json\n{\n  \"extraKnownMarketplaces\": {\n    \"mattpocock\": { \"source\": { \"source\": \"github\", \"repo\": \"mattpocock/skills\" }, \"autoUpdate\": true }\n  }\n}\n```\n\nIn VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.\n\n \n\n \n  Gemini CLI  (manual updates) \n\n```bash\ngemini skills install https://github.com/mattpocock/skills.git --path skills/engineering\ngemini skills install https://github.com/mattpocock/skills.git --path skills/productivity\n```\n\nRe-run both commands to update.\n\n \n\n \n  Any other agent, or editable files  (manual updates) \n\n```bash\nnpx skills@latest add mattpocock/skills -a    # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose\n```\n\nWhen the installer asks which skills to take, include `setup-matt-pocock-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.\n\nTo install one skill exactly as it was at a commit, pin the installer and use the full SHA:\n\n```bash\nnpx skills@1.10.1 add https://github.com/mattpocock/skills/tree/ /skills/engineering/domain-modeling --copy\n```\n\n`skills-lock.json` records the commit it came from.\n\n \n\n### 2. Run `/setup-matt-pocock-skills`\n\nIn your agent, run it once per repo. It will:\n\n- Ask you which issue tracker you want to use (GitHub, GitLab, local files, or anything else you describe)\n- Ask you what labels you apply to tickets when you triage them (`/triage` uses labels)\n- Ask you where you want to save any docs we create\n\n### 3. Bam - you're read",
+    "analysis": {
+      "is_cloud": false,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 0,
+      "ai_score": 4,
+      "anxiety_score": 0,
+      "cloud_hits": [],
+      "ai_hits": [
+        "claude",
+        "gemini",
+        "copilot",
+        "agent"
+      ],
+      "anxiety_hits": [],
+      "topic": "部署教程",
+      "topic_type": "开发者话题",
+      "products": [
+        "Claude",
+        "Gemini",
+        "Copilot",
+        "Cursor"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "Agent"
+      ],
+      "tone": "对比测评",
+      "detail_brief": "mattpocock/skills: Skills for Real Engineers. Straight from my . agents directory.",
+      "heat_score": 10.0,
+      "timeliness_score": 10.0,
+      "composite_score": 7.5,
+      "tcloud_relevance": 5.7,
+      "tcloud_integration": "**skills** 的用户群和 CodeBuddy 高度重合 — 可以写「skills 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+      "tcloud_products": [
+        "CodeBuddy"
+      ],
+      "tcloud_reasons": [
+        "**skills** 的用户群和 CodeBuddy 高度重合 — 可以写「skills 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式"
+      ],
+      "tcloud_evidence": [
+        "claude code",
+        "copilot",
+        "cursor",
+        "windsurf",
+        "github copilot"
+      ],
+      "tcloud_primary_product": "CodeBuddy",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 CodeBuddy：**skills** 的用户群和 CodeBuddy 高度重合 — 可以写「skills 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+      "tcloud_official_matches": [
+        "CodeBuddy"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（CodeBuddy）",
+        "观点评论"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（CodeBuddy） + 观点评论",
+      "publish_priority": "P1 本周发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「mattpocock/skills - Skills for Real Engineers. St…」（mattpocock/skills: Skills for Real Engineers. Straight from…），涉及 Agent → 可写方向：**skills** 的用户群和 CodeBuddy 高度重合 — 可以写「skills 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBudd…\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「mattpocock/skills - Skills for Real Eng…」是 CodeBuddy 的同赛道竞品，适合做横向对比评测内容，突出 IDE 集成和中文支持的差异化优势。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "CodeBuddy",
+      "official_angle_cn": "以 skills 引发的开发者效率讨论为切入点，写一篇 CodeBuddy 的实际使用案例：用 CodeBuddy 的 Agent 模式从零构建一个类似功能，展示 AI 编码的真实生产力。",
+      "visual_brief": "主视觉用 skills 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 CodeBuddy。",
+      "platform_copies": {
+        "primary_product": "CodeBuddy",
+        "product_display": "CodeBuddy",
+        "relation_type": "应用场景",
+        "official_angle_cn": "以 skills 引发的开发者效率讨论为切入点，写一篇 CodeBuddy 的实际使用案例：用 CodeBuddy 的 Agent 模式从零构建一个类似功能，展示 AI 编码的真实生产力。",
+        "official_angle_en": "Use CodeBuddy (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 skills 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 CodeBuddy。",
+        "x_cn": "mattpocock/skills: Skills for Real Engineers. Straight from my . ag…。如果站在腾讯云国际站官方号来写，这条更适合从 CodeBuddy 切入：如果以腾讯云国际站官方号来写，这条建议主推 CodeBu…",
+        "x_en": "mattpocock/skills - Skills for Real Engineers. Straight from my .agents directory.. For Tencent Cloud, this fits CodeBuddy (Tencent Cloud): AI-powered coding productivity — from idea to product launch.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：mattpocock/skills: Skills for Real Engineers. Straight from my . ag…。如果从腾讯云视角切，这条最适合带到 CodeBuddy，重点聊 技术科普 + 教程拆解 + 产品关联（CodeBuddy） + 观点评论。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: mattpocock/skills - Skills for Real Engineers. Straight from my .agents directory.. From a Tencent Cloud angle, the best hook is CodeBuddy (Tencent Cloud), especially around technical explainer + hands-on walkthrough + product tie-in (CodeBuddy) + opinionated commentary. What matters more to you: deployment, perform…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。mattpocock/skills: Skills for Real Engineers. Straight from my . ag…。如果用官方号发，建议主推 CodeBuddy，重点讲 技术科普 + 教程拆解 + 产品关联（CodeBuddy） + 观点评论，并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 CodeBuddy：**skills** 的用户群和 CodeBuddy 高度重合 — 可以写「skills 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. mattpocock/skills - Skills for Real Engineers. Straight from my .agents directory.. For Tencent Cloud, the better angle is CodeBuddy (Tencent Cloud). AI-powered coding productivity — from idea to product launch. The content should focus on technical explainer + hands-on walkthrough + product tie-in (CodeBuddy) + opinionated commentary.",
+        "reddit_title_cn": "这类热点如果从 CodeBuddy 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：mattpocock/skills: Skills for Real Engineers. Straight from my . ag…。如果站在腾讯云国际站官方号视角，我会更想把它写成 CodeBuddy 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（CodeBuddy） + 观点评论。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through CodeBuddy (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: mattpocock/skills - Skills for Real Engineers. Straight from my .agents directory.. Instead of reposting it as news, I'd frame it through CodeBuddy (Tencent Cloud) and focus on technical explainer + hands-on walkthrough + product tie-in (CodeBuddy) + opinionated commentary. Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "skills：真正工程师的技能。直接来自我的。",
+    "developer_profile": {
+      "github_username": "mattpocock",
+      "profile_url": "https://github.com/mattpocock",
+      "name": "Matt Pocock",
+      "bio": "TypeScript wizard. Building Total TypeScript - a comprehensive, production-grade TypeScript course.\r\n\r\nEx-Vercel, Stately.",
+      "company": "AI Hero",
+      "location": "Oxfordshire",
+      "blog": "https://aihero.dev",
+      "twitter_username": "mattpocockuk",
+      "email": "",
+      "followers": 62922,
+      "following": 33,
+      "public_repos": 228,
+      "avatar_url": "https://avatars.githubusercontent.com/u/28293365?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://twitter.com/mattpocockuk"
+        },
+        {
+          "platform": "unknown",
+          "url": "https://aihero.dev"
+        }
+      ],
+      "is_org": false
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "firecrawl/firecrawl - Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "heat": "228,634 stars",
+    "time": "Today",
+    "developer_name": "firecrawl",
+    "developer_url": "https://github.com/firecrawl",
+    "developer_email": "hello@firecrawl.dev",
+    "today_stars": "909 stars today",
+    "language": "TypeScript",
+    "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+    "content": " \n    \n   \n \n\n \n   \n     \n   \n   \n     \n   \n   \n     \n   \n   \n     \n   \n \n\n \n   \n     \n       \n     \n     \n       \n     \n     \n       \n     \n   \n \n\n---\n\n# **🔥 Firecrawl**\n\n**Knowledge infrastructure to make your agents smarter.**\n\nFirecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research papers and more, and gets the answer from the source. It's one key, and it works in the tools your agents already use.\n\nYou can use Firecrawl three ways. This repo holds the code for Firecrawl Local and the self-hosted server, along with SDKs that work with all three.\n\n- **Firecrawl Local.** One binary on your own machine. Clean Markdown, an MCP server for your agent, and the Firecrawl API on localhost.\n- **Firecrawl Cloud.** Everything Local does, at scale, with nothing to run. Cloud adds search and Alexandria.\n- **Self-hosting.** Deploy the full Firecrawl server from `apps/api` on your own infrastructure.\n\nTry it now, with no signup or API key:\n\n```bash\nnpx -y firecrawl-cli@latest scrape https://firecrawl.dev\n```\n\n_Pst. Hey, you, join our stargazers :)_\n\n \n   \n \n\n---\n\n## Firecrawl Cloud\n\nFirecrawl Cloud runs everything Firecrawl Local does at scale, with no browser or machine of your own to look after. It also adds search, Alexandria, Interact and Agent, all through a single API.\n\n- **Works on the real web.** Handles JavaScript-heavy pages and dynamic apps.\n- **Fast.** Built for real-time AI agents.\n- **From the source.** With Alexandria, your agent calls data providers for company filings, court records, research papers and more.\n- **Clean Markdown or structured data.** Plus screenshots and more, so your AI agents spend fewer tokens.\n\nFirecrawl Keyless works with no API key or signup across MCP, the CLI and the API, capped per IP address per day. A free account adds 1,000 credits a month. For an API key, sign up at firecrawl.dev and try it in the playground.\n\n### Search\n\nSearch the web and get full content from results.\n\n```python\nfrom firecrawl import Firecrawl\n\napp = Firecrawl(api_key=\"fc-YOUR_API_KEY\")\n\nsearch_result = app.search(\"firecrawl\", limit=5)\n```\n\n \n  Node.js / cURL / CLI  \n\n**Node.js**\n```javascript\nimport { Firecrawl } from 'firecrawl';\n\nconst app = new Firecrawl({apiKey: \"fc-YOUR_API_KEY\"});\n\napp.search(\"firecrawl\", { limit: 5 })\n```\n\n**cURL**\n```bash\ncurl -X POST 'https://api.firecrawl.dev/v2/search' \\\n-H 'Authorization: Bearer fc-YOUR_API_KEY' \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"query\": \"firecrawl\",\n  \"limit\": 5\n}'\n```\n\n**CLI**\n```bash\nfirecrawl search \"firecrawl\" --limit 5\n```\n \n\n```json\n[\n  {\n    \"url\": \"https://firecrawl.dev\",\n    \"title\": \"Firecrawl\",\n    \"markdown\": \"Turn websites into...\"\n  },\n  {\n    \"url\": \"https://docs.firecrawl.dev\",\n    \"title\": \"Firecrawl Docs\",\n    \"markdown\": \"# Getting Started...\"\n  }\n]\n```\n\n### Scrape\n\nGet clean Markd",
+    "analysis": {
+      "is_cloud": true,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 1,
+      "ai_score": 3,
+      "anxiety_score": 0,
+      "cloud_hits": [
+        "cloud"
+      ],
+      "ai_hits": [
+        "ai",
+        "agent",
+        "mcp"
+      ],
+      "anxiety_hits": [],
+      "topic": "技术分享",
+      "topic_type": "竞品动态",
+      "products": [],
+      "competitors": [
+        "GCP"
+      ],
+      "competitor_products": [
+        "Cloud Run"
+      ],
+      "techs": [
+        "Agent",
+        "MCP",
+        "Python"
+      ],
+      "tone": "中立资讯",
+      "detail_brief": "firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "heat_score": 10.0,
+      "timeliness_score": 10.0,
+      "composite_score": 7.6,
+      "tcloud_relevance": 6.1,
+      "tcloud_integration": "**firecrawl** 明确支持自托管部署（firecrawl/firecrawl: Firecrawl is the knowledge infrastructu），Lighthouse 的 Docker 预装镜像可以省去环境配置，开发者通过控制台一键创建实例后直接 docker compose up 即可运行",
+      "tcloud_products": [
+        "Lighthouse"
+      ],
+      "tcloud_reasons": [
+        "**firecrawl** 明确支持自托管部署（firecrawl/firecrawl: Firecrawl is the knowledge infrastructu），Lighthouse 的 Docker 预装镜像可以省去环境配置，开发者通过控制台一键创建实例后直接 docker compose up 即可运行"
+      ],
+      "tcloud_evidence": [
+        "self-hosted",
+        "self-hosting"
+      ],
+      "tcloud_primary_product": "Lighthouse",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 Lighthouse：**firecrawl** 明确支持自托管部署（firecrawl/firecrawl: Firecrawl is the knowledge infrastructu），Lighthouse 的 Docker 预装镜像可以省去环境配置，开发者通过控制台一键创建实例后直接 docker compose up 即可运行",
+      "tcloud_official_matches": [
+        "Lighthouse"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "教程拆解",
+        "产品关联（Lighthouse）",
+        "竞品对比（Cloud Run）"
+      ],
+      "editorial_angles_text": "教程拆解 + 产品关联（Lighthouse） + 竞品对比（Cloud Run）",
+      "publish_priority": "P0 今天发",
+      "recommended_platforms": [
+        "X（快评竞品动态）",
+        "LinkedIn（发深度对比分析文章）"
+      ],
+      "recommended_platforms_text": "X（快评竞品动态） + LinkedIn（发深度对比分析文章）",
+      "editorial_brief": "话题类型：竞品动态\n可用角度：「firecrawl/firecrawl - Firecrawl is the knowledge…」（firecrawl/firecrawl: Firecrawl is the knowledge infrastruct…），涉及 Agent / MCP / Python → 可写方向：Cloud Run 的动态对腾讯云意味着什么，以及差异化应对策略\n优先级：P0 今天发（竞品动态时效性强）\n适合平台：X（快评竞品动态） + LinkedIn（发深度对比分析文章）",
+      "social_recommendation": "「firecrawl」支持自部署，可写『Lighthouse 一键部署 firecrawl』实操教程。P0 今天发（竞品动态时效性强），推荐平台：X（快评竞品动态） + LinkedIn（发深度对比分析文章）。",
+      "official_product_focus": "Lighthouse",
+      "official_angle_cn": "以「5 分钟在 Lighthouse 上部署 firecrawl」为主题写一篇实操教程，从创建实例到服务上线，附完整命令和截图，让读者可以直接复制操作。",
+      "visual_brief": "主视觉用 firecrawl 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Lighthouse。",
+      "platform_copies": {
+        "primary_product": "Lighthouse",
+        "product_display": "Lighthouse",
+        "relation_type": "应用场景",
+        "official_angle_cn": "以「5 分钟在 Lighthouse 上部署 firecrawl」为主题写一篇实操教程，从创建实例到服务上线，附完整命令和截图，让读者可以直接复制操作。",
+        "official_angle_en": "Use Lighthouse (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 firecrawl 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Lighthouse。",
+        "x_cn": "firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to m…。如果站在腾讯云国际站官方号来写，这条更适合从 Lighthouse 切入：如果以腾讯云国际站官方号来写，这条建议主推 Light…",
+        "x_en": "firecrawl/firecrawl - Firecrawl is the knowledge infrastructure to make your agents sma…. For Tencent Cloud, this fits Lighthouse (Tencent Cloud): This project can be deployed on Lighthouse for one-click setup, making it accessible to everyday devel…",
+        "discord_cn": "今天看到一条值得开发者关注的热点：firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to m…。如果从腾讯云视角切，这条最适合带到 Lighthouse，重点聊 教程拆解 + 产品关联（Lighthouse） + 竞品对比（Cloud Run）。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: firecrawl/firecrawl - Firecrawl is the knowledge infrastructure to make your agents sma…. From a Tencent Cloud angle, the best hook is Lighthouse (Tencent Cloud), especially around hands-on walkthrough + product tie-in (Lighthouse) + competitor comparison (Cloud Run). What matters more to you: deployment, performanc…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to m…。如果用官方号发，建议主推 Lighthouse，重点讲 教程拆解 + 产品关联（Lighthouse） + 竞品对比（Cloud Run），并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 Lighthouse：**firecrawl** 明确支持自托管部署（firecrawl/firecrawl: Firecrawl is the knowledge infrastructu），Lighthouse 的 Docker 预装镜像可以省去环境配置，开发者通过控制台一键创建实例后直接 docker compose up 即可运行",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. firecrawl/firecrawl - Firecrawl is the knowledge infrastructure to make your agents sma…. For Tencent Cloud, the better angle is Lighthouse (Tencent Cloud). This project can be deployed on Lighthouse for one-click setup, making it accessible to everyday developers. The content should focus on hands-on walkthrough + product tie-in (Lighthouse) + competitor comparison (Cloud Run).",
+        "reddit_title_cn": "这类热点如果从 Lighthouse 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：firecrawl/firecrawl: Firecrawl is the knowledge infrastructure to m…。如果站在腾讯云国际站官方号视角，我会更想把它写成 Lighthouse 相关内容，重点是 教程拆解 + 产品关联（Lighthouse） + 竞品对比（Cloud Run）。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through Lighthouse (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: firecrawl/firecrawl - Firecrawl is the knowledge infrastructure to make your agents sma…. Instead of reposting it as news, I'd frame it through Lighthouse (Tencent Cloud) and focus on hands-on walkthrough + product tie-in (Lighthouse) + competitor comparison (Cloud Run). Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "Firecrawl 是让您的座席变得更聪明的知识基础设施。它将您的代理连接到网络以及我们的图书馆 Alexandria。",
+    "developer_profile": {
+      "github_username": "firecrawl",
+      "profile_url": "https://github.com/firecrawl",
+      "name": "Firecrawl",
+      "bio": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. 🔥",
+      "company": "",
+      "location": "United States of America",
+      "blog": "firecrawl.dev",
+      "twitter_username": "firecrawl",
+      "email": "hello@firecrawl.dev",
+      "followers": 4341,
+      "following": 0,
+      "public_repos": 130,
+      "avatar_url": "https://avatars.githubusercontent.com/u/135057108?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://x.com/firecrawl"
+        },
+        {
+          "platform": "linkedin",
+          "url": "https://www.linkedin.com/company/firecrawl"
+        }
+      ],
+      "is_org": true
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+    "url": "https://github.com/t8y2/motty",
+    "heat": "7,104 stars",
+    "time": "Today",
+    "developer_name": "t8y2",
+    "developer_url": "https://github.com/t8y2",
+    "developer_email": "1156263951@qq.com",
+    "today_stars": "124 stars today",
+    "language": "Go",
+    "summary": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+    "content": " \n   English |  简体中文  |  日本語  |  Русский  \n\n   \n       \n       \n       \n       \n       \n   \n\n   \n       \n       \n       \n   \n\n   \n       \n   \n    A real session: the file panel, a shell following a deploy log, and the assistant reading the same terminal.  \n \n\nMotty is a desktop SSH client. The terminal, the SFTP panel, port forwards,\nremote desktops and an AI assistant share one window, so a session does not\nneed a second app for files or a browser tab for a screen. A browser build also\nruns from a Docker image, for a NAS, a headless server or any machine where you\nwould rather not install a desktop app.\n\nThe full documentation lives at  ; this file covers\nthe project, the packages and how to build it.\n\n## Sponsors\n\n \n   \n     \n         \n     \n     \n      Infistar puts Claude, GPT, Gemini, Grok, DeepSeek and 200+ other models behind one key: official\n      channels and 100% official models, down to 0.1% of list price, with a thousand routes switched\n      automatically and the recommendation of 100+ top open-source projects. Motty users get ¥5 of credit\n      by registering through this link; in Motty, choose “无限星河AI（Infistar）” under\n      Settings → AI assistant → Add provider.\n       Visit Infistar \n     \n   \n \n\n## Screenshots\n\n \n   \n     \n         \n     \n     \n         \n     \n   \n   \n     \n         \n     \n     \n         \n     \n   \n   \n     \n         \n     \n     \n         \n     \n   \n   \n     \n         \n     \n     \n         \n     \n   \n \n\n## Why Motty?\n\n \n   \n     \n        Hosts stay organised.  Groups, tags, colours and icons, importable from\n      OpenSSH config, PuTTY, MobaXterm and twelve more. Passwords go to an\n      AES-256-GCM vault; the key lives in the system secret store. \n     \n     \n        A session you can watch.  Split the pane, then read the host's\n      CPU, memory, disk and network beside the shell that is using them. \n     \n   \n   \n     \n        Screens too, when you need them.  VNC and RDP connect, and both can\n      ride an SSH host when the server only listens on its own loopback. \n     \n     \n        Tunnels you can see.  Local, remote, SOCKS5, HTTP CONNECT and\n      remote SOCKS5 rules bind to loopback by default (a listen address is a per-device choice),\n      are saved, and start when you say so. A tunnel\n      stops with the SSH tab that owns it. \n     \n   \n \n\n**Keyboard first.** Tabs, splits, SFTP, forwarding and the assistant are\ncommands in the palette; the mouse is optional. **Mosh when the network\nmoves:** an SSH host can carry its terminal over Mosh, keeping the session\nthrough Wi-Fi, hotspot and VPN changes and drawing slow-link typing before the\necho; docs/mosh.md lists what such a session does not carry.\n**Honest about limits:**\ndocs/remote-desktop.md lists what the VNC and RDP\nimplementations do not do, and the release notes say which platforms were\ntested on real hardware. **No analytics.** By default, the desktop app checks\n`dl.motty.page` for updates. You can turn off **Check automatically** under\n**Settin",
+    "analysis": {
+      "is_cloud": true,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 2,
+      "ai_score": 6,
+      "anxiety_score": 0,
+      "cloud_hits": [
+        "docker",
+        "vpn"
+      ],
+      "ai_hits": [
+        "ai",
+        "gpt",
+        "claude",
+        "gemini",
+        "deepseek",
+        "mcp"
+      ],
+      "anxiety_hits": [],
+      "topic": "行业动态",
+      "topic_type": "开发者话题",
+      "products": [
+        "Claude",
+        "Gemini",
+        "DeepSeek"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "MCP",
+        "Go"
+      ],
+      "tone": "正向推广",
+      "detail_brief": "t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "heat_score": 8.0,
+      "timeliness_score": 10.0,
+      "composite_score": 7.9,
+      "tcloud_relevance": 6.0,
+      "tcloud_integration": "**motty** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_products": [
+        "Hunyuan"
+      ],
+      "tcloud_reasons": [
+        "**motty** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容"
+      ],
+      "tcloud_evidence": [
+        "claude",
+        "gemini",
+        "deepseek"
+      ],
+      "tcloud_primary_product": "Hunyuan",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**motty** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_official_matches": [
+        "Hunyuan"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（Hunyuan）",
+        "观点评论"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（Hunyuan） + 观点评论",
+      "publish_priority": "P1 本周发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP,…」（t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assista…），涉及 MCP / Go → 可写方向：**motty** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「motty」可结合 Hunyuan 写应用实践内容。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "Hunyuan",
+      "official_angle_cn": "围绕 motty 的核心功能（t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one na…），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+      "visual_brief": "主视觉用 motty 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+      "platform_copies": {
+        "primary_product": "Hunyuan",
+        "product_display": "Hunyuan",
+        "relation_type": "应用场景",
+        "official_angle_cn": "围绕 motty 的核心功能（t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one na…），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+        "official_angle_en": "Use Hunyuan (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 motty 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+        "x_cn": "t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and M…。如果站在腾讯云国际站官方号来写，这条更适合从 Hunyuan 切入：如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：…",
+        "x_en": "t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native wi…. For Tencent Cloud, this fits Hunyuan (Tencent Cloud): Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and M…。如果从腾讯云视角切，这条最适合带到 Hunyuan，重点聊 技术科普 + 教程拆解 + 产品关联（Hunyuan） + 观点评论。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native wi…. From a Tencent Cloud angle, the best hook is Hunyuan (Tencent Cloud), especially around technical explainer + hands-on walkthrough + product tie-in (Hunyuan) + opinionated commentary. What matters more to you: deployment, perfo…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and M…。如果用官方号发，建议主推 Hunyuan，重点讲 技术科普 + 教程拆解 + 产品关联（Hunyuan） + 观点评论，并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**motty** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native wi…. For Tencent Cloud, the better angle is Hunyuan (Tencent Cloud). Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development. The content should focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan) + opinionated commentary.",
+        "reddit_title_cn": "这类热点如果从 Hunyuan 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：t8y2/motty: SSH, SFTP, port forwarding, VNC/RDP, AI assistant and M…。如果站在腾讯云国际站官方号视角，我会更想把它写成 Hunyuan 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（Hunyuan） + 观点评论。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through Hunyuan (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: t8y2/motty - SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native wi…. Instead of reposting it as news, I'd frame it through Hunyuan (Tencent Cloud) and focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan) + opinionated commentary. Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "motty：SSH、SFTP、端口转发、VNC/RDP、AI 助手和 MCP 在一个本机窗口中 — Viva 上的桌面应用程序，无 Web 视图。还通过 Docker 在浏览器中运行。",
+    "developer_profile": {
+      "github_username": "t8y2",
+      "profile_url": "https://github.com/t8y2",
+      "name": "t8y2",
+      "bio": "造物而已，尽心而已",
+      "company": "",
+      "location": "China",
+      "blog": "",
+      "twitter_username": "t8y2_dev",
+      "email": "1156263951@qq.com",
+      "followers": 1654,
+      "following": 6,
+      "public_repos": 60,
+      "avatar_url": "https://avatars.githubusercontent.com/u/77960507?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://x.com/t8y2_dev"
+        }
+      ],
+      "is_org": false
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "AlexsJones/llmfit - Hundreds of models & providers. One command to find what runs on your hardware.",
+    "url": "https://github.com/AlexsJones/llmfit",
+    "heat": "42,583 stars",
+    "time": "Today",
+    "developer_name": "AlexsJones",
+    "developer_url": "https://github.com/AlexsJones",
+    "developer_email": "",
+    "today_stars": "45 stars today",
+    "language": "Rust",
+    "summary": "Hundreds of models & providers. One command to find what runs on your hardware.",
+    "content": "# llmfit\n\n \n   \n \n\n \n   English  ·\n   中文  ·\n   日本語  ·\n   Deutsch \n \n\n \n     \n     \n     \n     \n \n \n     \n \n\nFind out which open-source Large Language Models (LLMs) your hardware can comfortably run. `llmfit` inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations.\n\n**🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it.** Point llmfit at a Kubernetes cluster (`llmfit cluster init --kubernetes`), a Ray dashboard, or a hand-written `cluster.toml`. It ranks a model family's vLLM-servable variants against the GPUs that are free right now, lays one model out as replicas, or packs several different models onto the same nodes, and shows which GPUs each one takes with an estimate of concurrent sessions. Press `K` in the TUI, or run `llmfit cluster plan  ` or `llmfit cluster place -w   -w  `. Read the cluster guide →\n\n \n   \n \n\n \n   \n \n\n**📊 New: benchmark & share — real numbers from your machine, better estimates for everyone.** Download a model, serve it, and measure real tok/s on your hardware — then contribute the results back to the project as a PR, straight from the TUI. No `gh` CLI, no third-party account. Every run is saved locally first, your own measurements replace estimates in the fit table, and each merged submission ships in the next release: anyone on identical hardware gets measured `✓` numbers before they ever run a benchmark. Follow the step-by-step benchmarking guide →\n\n## Features\n\n- **Hardware Auto-Detection**: Detects CPU cores, system RAM, available discrete/integrated GPUs, VRAM, and unified memory architecture (NVIDIA CUDA, Apple Silicon, AMD ROCm, Intel OneAPI).\n- **Model Compatibility Engine**: Analyzes model parameter counts, context lengths, and quantization formats (GGUF, AWQ, GPTQ, EXL2) to project memory footprints and tokens-per-second performance.\n- **Interactive TUI & Web Dashboard**: Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard.\n- **REST API Endpoint**: Exposes standard HTTP JSON endpoints (`/api/v1/system`, `/api/v1/models`) for integration into orchestrators, dashboards, and automated deployment pipelines.\n- **Multi-Platform Support**: macOS (Apple Silicon & Intel), Linux (x86_64 & ARM64), and Windows (x86_64).\n- **Hundreds of models & providers. One command to find what runs on your hardware.**\n\nA terminal tool that right-sizes LLM models to your system's RAM, CPU, and GPU. Detects your hardware, scores each model across quality, speed, fit, and context dimensions, and tells you which ones will actually run well on your machine.\n\nShips with an interactive TUI (default) and a classic CLI mode. Supports multi-GPU setups, MoE architectures, dynamic quantization selection, speed estimation, and local runtime providers (Ollama, llama.cpp, MLX, Docker Model Runner, LM Studio).\n\n---\n\n## Sister projects\n\n- narsil — an agent session engine that keeps your agents working through crashes",
+    "analysis": {
+      "is_cloud": true,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 3,
+      "ai_score": 4,
+      "anxiety_score": 0,
+      "cloud_hits": [
+        "kubernetes",
+        "docker",
+        "gpu"
+      ],
+      "ai_hits": [
+        "llm",
+        "large language model",
+        "llama",
+        "agent"
+      ],
+      "anxiety_hits": [],
+      "topic": "技术分享",
+      "topic_type": "开发者话题",
+      "products": [
+        "Llama"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "LLM",
+        "Agent",
+        "Kubernetes"
+      ],
+      "tone": "对比测评",
+      "detail_brief": "AlexsJones/llmfit: Hundreds of models & providers. One command to find what runs on your hardware.",
+      "heat_score": 9.0,
+      "timeliness_score": 10.0,
+      "composite_score": 9.6,
+      "tcloud_relevance": 10.0,
+      "tcloud_integration": "**llmfit** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 Hunyuan：**llmfit** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_products": [
+        "GPU CVM",
+        "Hunyuan"
+      ],
+      "tcloud_reasons": [
+        "**llmfit** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "**llmfit** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容"
+      ],
+      "tcloud_evidence": [
+        "gpu",
+        "nvidia",
+        "cuda",
+        "llm",
+        "large language model",
+        "llama"
+      ],
+      "tcloud_primary_product": "GPU CVM",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 GPU CVM：**llmfit** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 Hunyuan：**llmfit** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+      "tcloud_official_matches": [
+        "GPU CVM",
+        "Hunyuan"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（GPU CVM / Hunyuan）",
+        "观点评论"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（GPU CVM / Hunyuan） + 观点评论",
+      "publish_priority": "P0 今天发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「AlexsJones/llmfit - Hundreds of models & provider…」（AlexsJones/llmfit: Hundreds of models & providers. One comm…），涉及 LLM / Agent / Kubernetes → 可写方向：**llmfit** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 Hunyuan：**llmfit** 与 Hun…\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「llmfit」可结合 GPU CVM 写应用实践内容。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "GPU CVM",
+      "official_angle_cn": "围绕 llmfit 的核心功能（AlexsJones/llmfit: Hundreds of models & providers. One command to find what run…），以 GPU CVM 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+      "visual_brief": "主视觉用 llmfit 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 GPU CVM。",
+      "platform_copies": {
+        "primary_product": "GPU CVM",
+        "product_display": "GPU CVM",
+        "relation_type": "应用场景",
+        "official_angle_cn": "围绕 llmfit 的核心功能（AlexsJones/llmfit: Hundreds of models & providers. One command to find what run…），以 GPU CVM 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+        "official_angle_en": "Use GPU Cloud Virtual Machine as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 llmfit 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 GPU CVM。",
+        "x_cn": "AlexsJones/llmfit: Hundreds of models & providers. One command to f…。如果站在腾讯云国际站官方号来写，这条更适合从 GPU CVM 切入：如果以腾讯云国际站官方号来写，这条建议主推 GPU CVM：…",
+        "x_en": "AlexsJones/llmfit - Hundreds of models & providers. One command to find what runs on yo…. For Tencent Cloud, this fits GPU Cloud Virtual Machine: GPU instances powered by NVIDIA A100/H100 for AI training, inference, and rendering.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：AlexsJones/llmfit: Hundreds of models & providers. One command to f…。如果从腾讯云视角切，这条最适合带到 GPU CVM，重点聊 技术科普 + 教程拆解 + 产品关联（GPU CVM / Hunyuan） + 观点评论。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: AlexsJones/llmfit - Hundreds of models & providers. One command to find what runs on yo…. From a Tencent Cloud angle, the best hook is GPU Cloud Virtual Machine, especially around technical explainer + hands-on walkthrough + product tie-in (GPU CVM / Hunyuan) + opinionated commentary. What matters more to you: deplo…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。AlexsJones/llmfit: Hundreds of models & providers. One command to f…。如果用官方号发，建议主推 GPU CVM，重点讲 技术科普 + 教程拆解 + 产品关联（GPU CVM / Hunyuan） + 观点评论，并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 GPU CVM：**llmfit** 与 GPU CVM 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 Hunyuan：**llmfit** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. AlexsJones/llmfit - Hundreds of models & providers. One command to find what runs on yo…. For Tencent Cloud, the better angle is GPU Cloud Virtual Machine. GPU instances powered by NVIDIA A100/H100 for AI training, inference, and rendering. The content should focus on technical explainer + hands-on walkthrough + product tie-in (GPU CVM / Hunyuan) + opinionated commentary.",
+        "reddit_title_cn": "这类热点如果从 GPU CVM 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：AlexsJones/llmfit: Hundreds of models & providers. One command to f…。如果站在腾讯云国际站官方号视角，我会更想把它写成 GPU CVM 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（GPU CVM / Hunyuan） + 观点评论。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through GPU Cloud Virtual Machine?",
+        "reddit_body_en": "A recent trend caught my eye: AlexsJones/llmfit - Hundreds of models & providers. One command to find what runs on yo…. Instead of reposting it as news, I'd frame it through GPU Cloud Virtual Machine and focus on technical explainer + hands-on walkthrough + product tie-in (GPU CVM / Hunyuan) + opinionated commentary. Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "llmfit：数百个模型和提供商。一个命令即可查找您的硬件上运行的内容。",
+    "developer_profile": {
+      "github_username": "AlexsJones",
+      "profile_url": "https://github.com/AlexsJones",
+      "name": "Alex Jones",
+      "bio": "I build infrastructure for the agentic era.\r\nDistinguished Engineer @nscaledev",
+      "company": "",
+      "location": "London",
+      "blog": "https://axjns.dev",
+      "twitter_username": "AlexJonesax",
+      "email": "",
+      "followers": 1742,
+      "following": 63,
+      "public_repos": 278,
+      "avatar_url": "https://avatars.githubusercontent.com/u/1235925?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://twitter.com/AlexJonesax"
+        },
+        {
+          "platform": "bluesky",
+          "url": "https://bsky.app/profile/axjns.dev"
+        },
+        {
+          "platform": "generic",
+          "url": "https://huggingface.co/axjns"
+        },
+        {
+          "platform": "unknown",
+          "url": "https://axjns.dev"
+        },
+        {
+          "platform": "unknown",
+          "url": "https://orcid.org/0009-0008-8279-6896"
+        }
+      ],
+      "is_org": false
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "OpenBMB/MiniCPM-o - See, listen, and speak while thinking and acting.",
+    "url": "https://github.com/OpenBMB/MiniCPM-o",
+    "heat": "28,446 stars",
+    "time": "Today",
+    "developer_name": "OpenBMB",
+    "developer_url": "https://github.com/OpenBMB",
+    "developer_email": "openbmb@gmail.com",
+    "today_stars": "362 stars today",
+    "language": "Python",
+    "summary": "See, listen, and speak while thinking and acting.",
+    "content": " \n\n   \n\n \n    MiniCPM-o 5.5  &ensp;     &ensp;     \n  &emsp;\n    MiniCPM-V 4.7  &ensp;     &ensp;     \n \n \n   Blog  &ensp;·&ensp;\n   Try It Live  &ensp;·&ensp;\n   API  &ensp;·&ensp;\n   SKILL  &ensp;·&ensp;\n   Desktop APP  &ensp;|&ensp;  中文 \n \n\n \n\n## News\n- **2026-12-29** 🔥🔥🔥 We open source **MiniCPM-o 5.5**. The blog, model weights, and deployment guides are now available! See released resources.\n- **2026-12-23** 📢📢📢 We release **MiniCPM-o 5.5 API**, the world's first native full-duplex omni-modal agent model that can listen, watch and speak while thinking and acting. Try MiniCPM-o 5.5 on the **Official Platform** or follow the **API Guide** to integrate it into your application.\n\n## MiniCPM-o 5.5\n\nMiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends full-duplex interaction from conversation to autonomous action. It continuously processes live video and audio while speaking, reasoning, and calling tools.\n\n### Highlights\n\n- **🛠️ Native full-duplex omni-modal tool calling:** With **OmniAgent-Flow**, MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave live video, audio, speech, reasoning, and tool calls on one timeline. It **keeps watching and conversing while tools run**, adapting immediately to user barge-in or intent changes.\n\n- **🏆 Open-source full-duplex omni-modal SOTA:** MiniCPM-o 5.5 achieves **SOTA among sub-100B omni-modal models**. It scores **76.6** on **Omni-StreamingEval**, **86.4** on **FDB v1.5**, and **60.0** on **FDB v3**, surpassing Doubao-Seed-Realtime-1.0 (61.5), GPT-Live-1 (80.1), and Gemini 4 Live (59.0). It also delivers the strongest sub-100B audio and omni-modal understanding while keeping general vision-language and reasoning capabilities intact.\n\n- **🧩 Customizable full-duplex interaction:** MiniCPM-o 5.5 natively supports **DuFlex**, enabling flexible customization of full-duplex interactions through **lightweight harness adjustments**. With simple configurations to multimodal context, prompts, and tools, the model adapts what it monitors, when it speaks or acts silently, and whether it outputs **speech or structured UI**.\n\n- **🖥️ Parallel foreground and background execution:** MiniCPM-o 5.5 acts as a real-time full-duplex front-end while **delegating computer use (CUA)** and long-horizon tasks to **background models and agents**. Through **CPM-o Desktop** and **AgentBus**, it coordinates background models and external agents (e.g., Codex, Claude Code) over shared memory to dispatch, update, or cancel tasks during live conversation.\n\n- **⚡ Low-latency on-device inference:** MiniCPM-o 5.5 runs in real time locally on **M4 iPad**, accelerated by **Lookahead Expert Scheduling 2.0 (LES 2.0)** across both prefill and decoding. Combined with on-device memory and quantization optimizations, it cuts memory use by **82%** (42.4 → 7.58 GiB) and P95 decision latency from 2.28 s to **0.88 s**.\n\n- **🔌 Broad hardware and serving ecosystem:**",
+    "analysis": {
+      "is_cloud": false,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 0,
+      "ai_score": 8,
+      "anxiety_score": 0,
+      "cloud_hits": [],
+      "ai_hits": [
+        "gpt",
+        "claude",
+        "gemini",
+        "agent",
+        "multimodal",
+        "inference",
+        "reasoning",
+        "speech"
+      ],
+      "anxiety_hits": [],
+      "topic": "技术分享",
+      "topic_type": "开发者话题",
+      "products": [
+        "Claude",
+        "Gemini"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "Agent"
+      ],
+      "tone": "中立资讯",
+      "detail_brief": "OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.",
+      "heat_score": 9.0,
+      "timeliness_score": 10.0,
+      "composite_score": 8.5,
+      "tcloud_relevance": 8.3,
+      "tcloud_integration": "**MiniCPM-o** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 CodeBuddy：**MiniCPM-o** 涉及 AI 编码场景，CodeBuddy 提供 IDE 集成的全流程 AI 编码能力（需求→设计→编码→测试），可以做横向对比或互补推荐",
+      "tcloud_products": [
+        "Hunyuan",
+        "CodeBuddy"
+      ],
+      "tcloud_reasons": [
+        "**MiniCPM-o** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容",
+        "**MiniCPM-o** 涉及 AI 编码场景，CodeBuddy 提供 IDE 集成的全流程 AI 编码能力（需求→设计→编码→测试），可以做横向对比或互补推荐"
+      ],
+      "tcloud_evidence": [
+        "claude code",
+        "multimodal",
+        "claude",
+        "gemini"
+      ],
+      "tcloud_primary_product": "Hunyuan",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**MiniCPM-o** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容\n补充关联 CodeBuddy：**MiniCPM-o** 涉及 AI 编码场景，CodeBuddy 提供 IDE 集成的全流程 AI 编码能力（需求→设计→编码→测试），可以做横向对比或互补推荐",
+      "tcloud_official_matches": [
+        "Hunyuan",
+        "CodeBuddy"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（Hunyuan / CodeBuddy）"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（Hunyuan / CodeBuddy）",
+      "publish_priority": "P0 今天发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「OpenBMB/MiniCPM-o - See, listen, and speak while…」（OpenBMB/MiniCPM-o: See, listen, and speak while thinking an…），涉及 Agent → 可写方向：**MiniCPM-o** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 CodeBuddy：**MiniCPM-o…\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「MiniCPM-o」可结合 Hunyuan 写应用实践内容。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "Hunyuan",
+      "official_angle_cn": "围绕 MiniCPM-o 的核心功能（OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+      "visual_brief": "主视觉用 MiniCPM-o 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+      "platform_copies": {
+        "primary_product": "Hunyuan",
+        "product_display": "Hunyuan",
+        "relation_type": "应用场景",
+        "official_angle_cn": "围绕 MiniCPM-o 的核心功能（OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.），以 Hunyuan 为切入点写实操内容，重点展示产品如何解决热点中的具体问题。",
+        "official_angle_en": "Use Hunyuan (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 MiniCPM-o 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 Hunyuan。",
+        "x_cn": "OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.。如果站在腾讯云国际站官方号来写，这条更适合从 Hunyuan 切入：如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：…",
+        "x_en": "OpenBMB/MiniCPM-o - See, listen, and speak while thinking and acting.. For Tencent Cloud, this fits Hunyuan (Tencent Cloud): Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.。如果从腾讯云视角切，这条最适合带到 Hunyuan，重点聊 技术科普 + 教程拆解 + 产品关联（Hunyuan / CodeBuddy）。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: OpenBMB/MiniCPM-o - See, listen, and speak while thinking and acting.. From a Tencent Cloud angle, the best hook is Hunyuan (Tencent Cloud), especially around technical explainer + hands-on walkthrough + product tie-in (Hunyuan / CodeBuddy). What matters more to you: deployment, performance, or workflow?",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.。如果用官方号发，建议主推 Hunyuan，重点讲 技术科普 + 教程拆解 + 产品关联（Hunyuan / CodeBuddy），并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 Hunyuan：**MiniCPM-o** 与 Hunyuan 存在潜在场景关联，建议人工判断关联强度后再决定是否做内容 补充关联 CodeBuddy：**MiniCPM-o** 涉及 AI 编码场景，CodeBuddy 提供 IDE 集成的全流程 AI 编码能力（需求→设计→编码→测试），可以做横向对比或互补推荐",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. OpenBMB/MiniCPM-o - See, listen, and speak while thinking and acting.. For Tencent Cloud, the better angle is Hunyuan (Tencent Cloud). Tencent Hunyuan LLM — a competitive alternative to GPT-4/Claude for AI app development. The content should focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan / CodeBuddy).",
+        "reddit_title_cn": "这类热点如果从 Hunyuan 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：OpenBMB/MiniCPM-o: See, listen, and speak while thinking and acting.。如果站在腾讯云国际站官方号视角，我会更想把它写成 Hunyuan 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（Hunyuan / CodeBuddy）。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through Hunyuan (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: OpenBMB/MiniCPM-o - See, listen, and speak while thinking and acting.. Instead of reposting it as news, I'd frame it through Hunyuan (Tencent Cloud) and focus on technical explainer + hands-on walkthrough + product tie-in (Hunyuan / CodeBuddy). Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "MiniCPM-o：在思考和行动时看、听、说。",
+    "developer_profile": {
+      "github_username": "OpenBMB",
+      "profile_url": "https://github.com/OpenBMB",
+      "name": "OpenBMB",
+      "bio": "OpenBMB (Open Lab for Big Model Base) aims to build foundation models and systems towards AGI.",
+      "company": "",
+      "location": "",
+      "blog": "https://www.openbmb.cn",
+      "twitter_username": "OpenBMB",
+      "email": "openbmb@gmail.com",
+      "followers": 7794,
+      "following": 0,
+      "public_repos": 95,
+      "avatar_url": "https://avatars.githubusercontent.com/u/89920203?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://twitter.com/OpenBMB"
+        },
+        {
+          "platform": "generic",
+          "url": "https://space.bilibili.com/493282299"
+        }
+      ],
+      "is_org": true
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "KeygraphHQ/shannon - Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+    "url": "https://github.com/KeygraphHQ/shannon",
+    "heat": "56,579 stars",
+    "time": "Today",
+    "developer_name": "KeygraphHQ",
+    "developer_url": "https://github.com/KeygraphHQ",
+    "developer_email": "shannon@keygraph.io",
+    "today_stars": "444 stars today",
+    "language": "TypeScript",
+    "summary": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+    "content": "> [!NOTE]\n> **Git worktrees, run limits and OpenAI cyber access checks:** scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts.\n\n \n\n \n \n \n \n \n\n      \n\n### Shannon is an autonomous, AI pentester for web applications and APIs.\n\nIt analyzes your source code, identifies attack paths, and executes real exploits to prove vulnerabilities before they reach production. **No exploit, no report.**\n\n**This repository is Shannon: the full open-source agent, run locally from your command line.**\n\n  Launch Shannon  \n\n```bash\nnpx @keygraph/shannon@latest\n```\n\n The interactive launcher will guide you through setup and your first pentest. \n\n---\n\n               \n\n---\n\n \n\n> [!TIP]\n> **AI agents and LLMs:** start with llms.txt for a concise map of this repository, or use llms-full.txt for the README and docs combined into one file.\n\n## Table of Contents\n\n- Table of Contents\n- What is Shannon?\n  - Why Shannon Exists\n  - Why \"Shannon\"?\n  - Not a replacement for human pentesters\n- Shannon in Action\n- Quick Start\n  - Prerequisites\n  - Run Shannon\n- Key Capabilities\n- CI/CD Integrations\n  - GitHub Actions\n- Editions\n- Architecture\n- Documentation\n- Safety, Scope, and Limitations\n- License\n- Acknowledgements\n- About Keygraph\n- Community and Support\n- Common Questions\n  - Can I self-host Shannon?\n  - Does Shannon support bring your own key (BYOK)?\n  - Does Shannon output SARIF?\n  - Which AI providers does Shannon support?\n  - Can I run Shannon on a local or self-hosted model?\n  - Does Shannon actually exploit vulnerabilities, or just scan?\n\n## What is Shannon?\n\nShannon is an autonomous AI pentester developed by Keygraph. It performs security testing of web applications and their underlying APIs by combining source-code analysis with live exploitation.\n\nShannon analyzes your web application's source code to identify potential attack vectors, then uses browser automation and command-line tools to execute real exploits against the running application and its APIs. Only vulnerabilities with a working proof-of-concept are included in the final report.\n\nShannon is the agent. This repository is Shannon, the open-source pentester you run yourself. The same Shannon also powers Keygraph's commercial editions, Pro and Enterprise. See Editions for how Shannon compares with Pro, Enterprise, and the Community Program.\n\n  \n \n  Why Shannon Exists  \n\nThanks to tools like Claude Code and Cursor, your team ships code non-stop. But your penetration test? That happens once a year. This creates a massive security gap. For the other 364 days, you could be unknowingly shipping vulnerabilities to production.\n\nShannon closes that gap by providing on-demand, automated penetration testing that can run against every build or release.\n\n \n\n  \n \n  Why \"Shannon\"?  \n\nIt's named after Claude Shannon, the father of information theory. At its core, pentesting is an information problem: every probe reduces uncertainty about a system's state. The bes",
+    "analysis": {
+      "is_cloud": false,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 0,
+      "ai_score": 4,
+      "anxiety_score": 0,
+      "cloud_hits": [],
+      "ai_hits": [
+        "ai",
+        "claude",
+        "agent",
+        "openai"
+      ],
+      "anxiety_hits": [],
+      "topic": "技术分享",
+      "topic_type": "开发者话题",
+      "products": [
+        "Claude",
+        "Cursor"
+      ],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "Agent"
+      ],
+      "tone": "中立资讯",
+      "detail_brief": "KeygraphHQ/shannon: Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "heat_score": 10.0,
+      "timeliness_score": 10.0,
+      "composite_score": 8.5,
+      "tcloud_relevance": 8.5,
+      "tcloud_integration": "**shannon** 涉及安全扫描/防护场景，EdgeOne 提供 L3/L4/L7 全链路 DDoS 防护和智能 WAF 规则，可以在安全话题中做能力展示\n补充关联 CodeBuddy：**shannon** 的用户群和 CodeBuddy 高度重合 — 可以写「shannon 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+      "tcloud_products": [
+        "EdgeOne",
+        "CodeBuddy"
+      ],
+      "tcloud_reasons": [
+        "**shannon** 涉及安全扫描/防护场景，EdgeOne 提供 L3/L4/L7 全链路 DDoS 防护和智能 WAF 规则，可以在安全话题中做能力展示",
+        "**shannon** 的用户群和 CodeBuddy 高度重合 — 可以写「shannon 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式"
+      ],
+      "tcloud_evidence": [
+        "security",
+        "web app",
+        "claude code",
+        "cursor"
+      ],
+      "tcloud_primary_product": "EdgeOne",
+      "tcloud_relation_type": "应用场景",
+      "tcloud_official_storyline": "如果以腾讯云国际站官方号来写，这条建议主推 EdgeOne：**shannon** 涉及安全扫描/防护场景，EdgeOne 提供 L3/L4/L7 全链路 DDoS 防护和智能 WAF 规则，可以在安全话题中做能力展示\n补充关联 CodeBuddy：**shannon** 的用户群和 CodeBuddy 高度重合 — 可以写「shannon 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+      "tcloud_official_matches": [
+        "EdgeOne",
+        "CodeBuddy"
+      ],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解",
+        "产品关联（EdgeOne / CodeBuddy）"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解 + 产品关联（EdgeOne / CodeBuddy）",
+      "publish_priority": "P0 今天发",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「KeygraphHQ/shannon - Shannon is an AI pentester f…」（KeygraphHQ/shannon: Shannon is an AI pentester for web appl…），涉及 Agent → 可写方向：**shannon** 涉及安全扫描/防护场景，EdgeOne 提供 L3/L4/L7 全链路 DDoS 防护和智能 WAF 规则，可以在安全话题中做能力展示…\n优先级：P0 今天发（综合分数高，值得抢先发）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「shannon」涉及 Web 安全场景，可写 EdgeOne 的 DDoS 防护 + WAF 实践指南。P0 今天发（综合分数高，值得抢先发），推荐平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "EdgeOne",
+      "official_angle_cn": "从 shannon 的性能/安全需求出发，写一篇「如何用 EdgeOne 给你的项目加速和防护」的实践指南，附真实的延迟对比数据。",
+      "visual_brief": "主视觉用 shannon 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 EdgeOne。",
+      "platform_copies": {
+        "primary_product": "EdgeOne",
+        "product_display": "EdgeOne",
+        "relation_type": "应用场景",
+        "official_angle_cn": "从 shannon 的性能/安全需求出发，写一篇「如何用 EdgeOne 给你的项目加速和防护」的实践指南，附真实的延迟对比数据。",
+        "official_angle_en": "Use EdgeOne (Tencent Cloud) as the official hook and turn the trend into a product-led developer story instead of a news repost.",
+        "visual_brief": "主视觉用 shannon 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 EdgeOne。",
+        "x_cn": "KeygraphHQ/shannon: Shannon is an AI pentester for web applications…。如果站在腾讯云国际站官方号来写，这条更适合从 EdgeOne 切入：如果以腾讯云国际站官方号来写，这条建议主推 EdgeOne：…",
+        "x_en": "KeygraphHQ/shannon - Shannon is an AI pentester for web applications and APIs. It analy…. For Tencent Cloud, this fits EdgeOne (Tencent Cloud): Use EdgeOne for global acceleration, security protection, or deploy via Edge Pages.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：KeygraphHQ/shannon: Shannon is an AI pentester for web applications…。如果从腾讯云视角切，这条最适合带到 EdgeOne，重点聊 技术科普 + 教程拆解 + 产品关联（EdgeOne / CodeBuddy）。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: KeygraphHQ/shannon - Shannon is an AI pentester for web applications and APIs. It analy…. From a Tencent Cloud angle, the best hook is EdgeOne (Tencent Cloud), especially around technical explainer + hands-on walkthrough + product tie-in (EdgeOne / CodeBuddy). What matters more to you: deployment, performance, or wo…",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。KeygraphHQ/shannon: Shannon is an AI pentester for web applications…。如果用官方号发，建议主推 EdgeOne，重点讲 技术科普 + 教程拆解 + 产品关联（EdgeOne / CodeBuddy），并把内容拉回 如果以腾讯云国际站官方号来写，这条建议主推 EdgeOne：**shannon** 涉及安全扫描/防护场景，EdgeOne 提供 L3/L4/L7 全链路 DDoS 防护和智能 WAF 规则，可以在安全话题中做能力展示 补充关联 CodeBuddy：**shannon** 的用户群和 CodeBuddy 高度重合 — 可以写「shannon 用户迁移到 CodeBuddy 的体验对比」，突出 CodeBuddy 的多文件编辑和 Agent 模式",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. KeygraphHQ/shannon - Shannon is an AI pentester for web applications and APIs. It analy…. For Tencent Cloud, the better angle is EdgeOne (Tencent Cloud). Use EdgeOne for global acceleration, security protection, or deploy via Edge Pages. The content should focus on technical explainer + hands-on walkthrough + product tie-in (EdgeOne / CodeBuddy).",
+        "reddit_title_cn": "这类热点如果从 EdgeOne 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：KeygraphHQ/shannon: Shannon is an AI pentester for web applications…。如果站在腾讯云国际站官方号视角，我会更想把它写成 EdgeOne 相关内容，重点是 技术科普 + 教程拆解 + 产品关联（EdgeOne / CodeBuddy）。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through EdgeOne (Tencent Cloud)?",
+        "reddit_body_en": "A recent trend caught my eye: KeygraphHQ/shannon - Shannon is an AI pentester for web applications and APIs. It analy…. Instead of reposting it as news, I'd frame it through EdgeOne (Tencent Cloud) and focus on technical explainer + hands-on walkthrough + product tie-in (EdgeOne / CodeBuddy). Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "Shannon 是一位针对 Web 应用程序和 API 的 AI 渗透测试人员。它会分析您的源代码，识别攻击向量，并执行真正的漏洞利用，以在漏洞到达生产环境之前证明它们。",
+    "developer_profile": {
+      "github_username": "KeygraphHQ",
+      "profile_url": "https://github.com/KeygraphHQ",
+      "name": "Keygraph",
+      "bio": "Open source AI Pentester, part of the broader AppSec platform (Shannon Pro)",
+      "company": "",
+      "location": "United States of America",
+      "blog": "https://keygraph.io/",
+      "twitter_username": "KeygraphHQ",
+      "email": "shannon@keygraph.io",
+      "followers": 701,
+      "following": 0,
+      "public_repos": 7,
+      "avatar_url": "https://avatars.githubusercontent.com/u/182008209?v=4",
+      "social_links": [
+        {
+          "platform": "linkedin",
+          "url": "https://www.linkedin.com/company/keygraph"
+        },
+        {
+          "platform": "twitter",
+          "url": "https://x.com/KeygraphHQ"
+        }
+      ],
+      "is_org": true
+    }
+  },
+  {
+    "source": "GitHub Trending",
+    "title": "soxoj/maigret - 🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+    "url": "https://github.com/soxoj/maigret",
+    "heat": "43,959 stars",
+    "time": "Today",
+    "developer_name": "soxoj",
+    "developer_url": "https://github.com/soxoj",
+    "developer_email": "",
+    "today_stars": "684 stars today",
+    "language": "Python",
+    "summary": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+    "content": "# Maigret\n\n \n   \n     \n         \n     \n     \n       \n       \n     \n   \n   \n     \n         \n     \n     \n         \n     \n     \n         \n     \n     \n         \n     \n   \n   \n     \n         \n     \n   \n   \n   \n     \n   \n   \n   \n     \n         \n     \n     \n         \n     \n   \n   \n   \n     English  ·  简体中文  ·  Français \n   \n   \n   \n    📖   Documentation  \n   \n   \n \n\n**Maigret** collects a dossier on a person **by username only**, checking for accounts on a huge number of sites and gathering all the available information from web pages. No API keys required. **AI profiling (demo)**. \n\n## Sponsors\n\n \n \n \n \n  \n  Go beyond account enumeration.  WebVetted turns an email or username into a complete identity investigation with deep OSINT enrichment, breach intel, AI analysis, and an interactive identity graph.  \n  Start an Investigation →  \n \n\n \n\n \n   \n     \n   \n \n\n \n    RapidProxy   provides high-performance residential proxies for Twitter scraping, Selenium automation, and web data extraction. 90M+ IPs • Smart rotation • Anti-block • Non-expiring traffic.  \n Special Offer : Try it free — Plans from $0.65/GB. Use code  RAPID10  for 10% off.\n \n\n \n   \n     \n   \n \n\n \n    Swiftproxy   provides 90M+ clean residential IPs across 220+ locations, with rotating and static proxies for cross-region OSINT research and multi-site username searches. Free testing available, with 10% off using code  PROXY90 .\n \n\n \n   \n     \n   \n \n\n \n   User Scanner:  Email & phone carrier lookups, data breach intel, and Google Maps activity.  Get Started Free → \n \n\n## Contents\n\n- In one minute\n- Main features\n- Demo\n- Installation\n- Usage\n- Contributing\n- Commercial Use\n- About\n\n  \n## In one minute\n\nEnsure you have Python 3.10 or higher.\n\n```bash\npip install maigret\nmaigret YOUR_USERNAME\n```\n\nNo install? Try the community Telegram bot or a Cloud Shell. \n\nWant a web UI? See how to launch it.\n\nSee also: Quick start. \n\n## Main features\n\n- Supports 30,000+ sites (see full list). A default run checks the 500 highest-ranked sites by traffic; pass `-a` to scan everything, or `--tags` to narrow by category/country.\n- Embeddable in Python projects — import `maigret` and run searches programmatically (see library usage).\n- Extracts all available information about the account owner from profile pages and site APIs, including links to other accounts.\n- Performs recursive search using discovered usernames and other IDs.\n- Allows filtering by tags (site categories, countries).\n- Detects and partially bypasses blocks, censorship, and CAPTCHA.\n- Fetches an auto-updated site database from GitHub each run (once per 24 hours), and falls back to the built-in database if offline.\n- Works with Tor and I2P websites; able to check domains.\n- Ships with a web interface for browsing results as a graph and downloading reports in every format from a single page.\n- Optional AI analysis mode (`--ai`) that turns raw findings into a short investigation summary using an OpenAI-compatible API.\n\nFor the complete feature list,",
+    "analysis": {
+      "is_cloud": true,
+      "is_ai": true,
+      "is_anxiety": false,
+      "cloud_score": 1,
+      "ai_score": 2,
+      "anxiety_score": 0,
+      "cloud_hits": [
+        "cloud"
+      ],
+      "ai_hits": [
+        "ai",
+        "openai"
+      ],
+      "anxiety_hits": [],
+      "topic": "技术分享",
+      "topic_type": "开发者话题",
+      "products": [],
+      "competitors": [],
+      "competitor_products": [],
+      "techs": [
+        "Go",
+        "Python"
+      ],
+      "tone": "中立资讯",
+      "detail_brief": "soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "heat_score": 9.0,
+      "timeliness_score": 10.0,
+      "composite_score": 5.1,
+      "tcloud_relevance": 0.2,
+      "tcloud_integration": "暂未命中足够强的国际站产品锚点，不建议强贴产品，先作为行业观察保留。",
+      "tcloud_products": [],
+      "tcloud_reasons": [],
+      "tcloud_evidence": [],
+      "tcloud_primary_product": "",
+      "tcloud_relation_type": "待人工判断",
+      "tcloud_official_storyline": "暂未匹配到明确的腾讯云产品，可保留为行业观察。",
+      "tcloud_official_matches": [],
+      "tcloud_priority_matches": [],
+      "editorial_angles": [
+        "技术科普",
+        "教程拆解"
+      ],
+      "editorial_angles_text": "技术科普 + 教程拆解",
+      "publish_priority": "P2 观察中",
+      "recommended_platforms": [
+        "Reddit（直接参与讨论）",
+        "LinkedIn（发教程文章）",
+        "Discord（开发者社区互动）"
+      ],
+      "recommended_platforms_text": "Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "editorial_brief": "话题类型：开发者话题\n可用角度：「soxoj/maigret - 🕵️‍♂️ Collect a dossier on a pers…」（soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by usern…），涉及 Go / Python → 可写方向：技术解读 + 开发者社区讨论参与\n优先级：P1 本周发（讨论还在活跃期）\n适合平台：Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）",
+      "social_recommendation": "「soxoj/maigret - 🕵️‍♂️ Collect a dossier…」暂未命中明确产品关联。可先作为行业观察素材，人工判断是否适合关联腾讯云产品。推荐 Reddit（直接参与讨论） + LinkedIn（发教程文章） + Discord（开发者社区互动）。",
+      "official_product_focus": "",
+      "official_angle_cn": "这条暂不建议硬贴具体产品，可先保留为行业观察，再做人工二次判断。",
+      "visual_brief": "主视觉用 maigret 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+      "writing_pack_summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 人工判断。",
+      "platform_copies": {
+        "primary_product": "",
+        "product_display": "",
+        "relation_type": "待人工判断",
+        "official_angle_cn": "这条暂不建议硬贴具体产品，可先保留为行业观察，再做人工二次判断。",
+        "official_angle_en": "Do not force a product angle yet. Keep it as an industry signal and review manually.",
+        "visual_brief": "主视觉用 maigret 的 GitHub README 中的效果截图/架构图/Demo GIF，展示项目的核心功能。",
+        "summary": "已生成 X / Discord / LinkedIn / Reddit 的中英文文案，主推 人工判断。",
+        "x_cn": "soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from…。如果站在腾讯云国际站官方号来写，这条更适合从 人工判断场景 切入：暂未匹配到明确的腾讯云产品，可保留为行业观察。",
+        "x_en": "soxoj/maigret - 🕵️‍♂️ Collect a dossier on a person by username from 30K websites. For Tencent Cloud, this fits Tencent Cloud scenario: Keep it as an industry signal and avoid forcing a product pitch before there is stronger evidence.",
+        "discord_cn": "今天看到一条值得开发者关注的热点：soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from…。如果从腾讯云视角切，这条最适合带到 人工判断场景，重点聊 技术科普 + 教程拆解。你更关注部署、性能还是工作流？",
+        "discord_en": "A developer trend worth discussing today: soxoj/maigret - 🕵️‍♂️ Collect a dossier on a person by username from 30K websites. From a Tencent Cloud angle, the best hook is Tencent Cloud scenario, especially around technical explainer + hands-on walkthrough. What matters more to you: deployment, performance, or workflow?",
+        "linkedin_cn": "这条热点表面上是资讯，真正值得写的是它和腾讯云国际站产品的连接。soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from…。如果用官方号发，建议主推 人工判断场景，重点讲 技术科普 + 教程拆解，并把内容拉回 暂未匹配到明确的腾讯云产品，可保留为行业观察。",
+        "linkedin_en": "This trend is more useful as a product-led developer story than a news repost. soxoj/maigret - 🕵️‍♂️ Collect a dossier on a person by username from 30K websites. For Tencent Cloud, the better angle is Tencent Cloud scenario. Keep it as an industry signal and avoid forcing a product pitch before there is stronger evidence. The content should focus on technical explainer + hands-on walkthrough.",
+        "reddit_title_cn": "这类热点如果从 人工判断场景 切，会更值得聊吗？",
+        "reddit_body_cn": "看到这条热点：soxoj/maigret: 🕵️‍♂️ Collect a dossier on a person by username from…。如果站在腾讯云国际站官方号视角，我会更想把它写成 人工判断场景 相关内容，重点是 技术科普 + 教程拆解。你觉得这种切法会更有信息量吗？",
+        "reddit_title_en": "Would this trend be more useful if framed through Tencent Cloud scenario?",
+        "reddit_body_en": "A recent trend caught my eye: soxoj/maigret - 🕵️‍♂️ Collect a dossier on a person by username from 30K websites. Instead of reposting it as news, I'd frame it through Tencent Cloud scenario and focus on technical explainer + hands-on walkthrough. Would that make the discussion more useful for developers?"
+      }
+    },
+    "summary_cn": "maigret：🕵️‍♂️ 从 30K 网站按用户名收集某人的档案",
+    "developer_profile": {
+      "github_username": "soxoj",
+      "profile_url": "https://github.com/soxoj",
+      "name": "Soxoj",
+      "bio": "CPO @ Social Links",
+      "company": "Social Links",
+      "location": "Amsterdam, Netherlands",
+      "blog": "soxoj.com/gh",
+      "twitter_username": "sox0j",
+      "email": "",
+      "followers": 2573,
+      "following": 64,
+      "public_repos": 116,
+      "avatar_url": "https://avatars.githubusercontent.com/u/31013580?v=4",
+      "social_links": [
+        {
+          "platform": "twitter",
+          "url": "https://twitter.com/sox0j"
+        },
+        {
+          "platform": "bluesky",
+          "url": "https://bsky.app/profile/soxoj.bsky.social"
+        },
+        {
+          "platform": "mastodon",
+          "url": "https://infosec.exchange/@soxoj"
+        },
+        {
+          "platform": "unknown",
+          "url": "https://soxoj.com/gh"
+        }
+      ],
+      "is_org": false
+    }
+  }
+]
